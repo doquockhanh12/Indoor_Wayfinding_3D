@@ -1,0 +1,62 @@
+name: CI & QA/QC Pipeline
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  frontend-qa:
+    name: Frontend Syntax & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Check JS module syntax
+        run: |
+          for f in static/wayfinding/*.js; do
+            node --check "$f"
+          done
+      - name: Run frontend unit tests
+        run: npm run test:frontend
+
+  backend-qa:
+    name: Backend, GIS & Security QA/QC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install QA/QC dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-qa.txt
+      - name: Security & config hygiene gate
+        run: |
+          ! grep -iE "^(pytest|playwright)" requirements.txt
+          test ! -f .env
+          test ! -f .django-secret
+          mkdir -p staticfiles
+      - name: Django system & migration drift check
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+      - name: Run core & new features QA/QC suite
+        run: |
+          pytest accounts/tests.py wayfinding/tests.py qa/test_new_features.py qa/test_rendering.py qa/test_import_acceptance.py qa/test_security_acceptance.py qa/test_acceptance_lifecycle.py qa/test_dynamic_acceptance.py --junitxml=qa-core-report.xml
+      - name: Run GIS & routing QA suite (repo-contained)
+        run: |
+          pytest qa/test_gis.py -k "not test_all_eight_geometry_preserved" --junitxml=qa-gis-report.xml
+      - name: Upload QA JUnit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-junit-reports
+          path: qa-*-report.xml

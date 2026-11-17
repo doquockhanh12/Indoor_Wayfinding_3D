@@ -1,4 +1,4 @@
-import importlib.util, os, secrets
+import importlib.util, os, secrets, sys
 from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 _env_file = BASE_DIR / '.env'
@@ -29,7 +29,8 @@ MIDDLEWARE = ['django.middleware.security.SecurityMiddleware',*(['whitenoise.mid
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[BASE_DIR/'templates'],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request','django.contrib.auth.context_processors.auth']}}]
 WSGI_APPLICATION = 'config.wsgi.application'
-_db_url = os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL')
+_is_testing = 'pytest' in sys.modules or 'test' in sys.argv or bool(os.environ.get('PYTEST_CURRENT_TEST'))
+_db_url = None if (_is_testing and os.environ.get('USE_POSTGRES_IN_TESTS') != '1') else (os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL'))
 if _db_url:
     import dj_database_url
     DATABASES = {'default': dj_database_url.parse(_db_url, conn_max_age=600, ssl_require=True)}
