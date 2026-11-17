@@ -1,0 +1,1 @@
+{"files": ["building_5_floors/floor_map_F1.geojson", "building_5_floors/floor_map_F3.geojson"], "expected": {"highest": "F3", "count": 2, "missing": ["F2"]}}

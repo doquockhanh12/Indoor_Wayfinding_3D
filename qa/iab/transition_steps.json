@@ -1,0 +1,136 @@
+[
+  [
+    "    - button \"CITYGYM / RAINBOW Tầng F7 · unit\":",
+    "      - generic: Tầng F7 · unit",
+    "    - paragraph: Chuyển tầng bằng thang máy đứng.",
+    "    - generic: Tầng F7 · unit",
+    "    - paragraph: Dữ liệu demo · QR, cửa và chiều thang ngoài thực địa chưa xác minh.",
+    "    - strong: Tầng FB",
+    "    - text: Mốc 3 / 18",
+    "    - heading \"Đến Thang máy A. Xác nhận chuyển tới tầng F1; kết nối demo chưa khảo sát.\" [level=2]"
+  ],
+  [
+    "    - button \"CITYGYM / RAINBOW Tầng F7 · unit\":",
+    "      - generic: Tầng F7 · unit",
+    "    - paragraph: Chuyển tầng bằng thang máy đứng.",
+    "    - generic: Tầng F7 · unit",
+    "    - paragraph: Dữ liệu demo · QR, cửa và chiều thang ngoài thực địa chưa xác minh.",
+    "    - strong: Tầng FB",
+    "    - text: Mốc 4 / 18",
+    "    - paragraph: Đã xác nhận ở đầu nối. Xác nhận mốc tiếp theo để đổi tầng."
+  ],
+  [
+    "    - button \"CITYGYM / RAINBOW Tầng F7 · unit\":",
+    "      - generic: Tầng F7 · unit",
+    "    - paragraph: Chuyển tầng bằng thang máy đứng.",
+    "    - generic: Tầng F7 · unit",
+    "    - paragraph: Dữ liệu demo · QR, cửa và chiều thang ngoài thực địa chưa xác minh.",
+    "    - strong: Tầng F1",
+    "    - text: Mốc 5 / 18",
+    "    - heading \"Đến Cụm thang máy A. Xác nhận chuyển tới tầng F2; kết nối demo chưa khảo sát.\" [level=2]"
+  ],
+  [
+    "    - button \"CITYGYM / RAINBOW Tầng F7 · unit\":",
+    "      - generic: Tầng F7 · unit",
+    "    - paragraph: Chuyển tầng bằng thang máy đứng.",
+    "    - generic: Tầng F7 · unit",
+    "    - paragraph: Dữ liệu demo · QR, cửa và chiều thang ngoài thực địa chưa xác minh.",
+    "    - strong: Tầng F1",
+    "    - text: Mốc 6 / 18",
+    "    - paragraph: Đã xác nhận ở đầu nối. Xác nhận mốc tiếp theo để đổi tầng."
+  ],
+  [
+    "    - button \"CITYGYM / RAINBOW Tầng F7 · unit\":",
+    "      - generic: Tầng F7 · unit",
+    "    - paragraph: Chuyển tầng bằng thang máy đứng.",
+    "    - generic: Tầng F7 · unit",
+    "    - paragraph: Dữ liệu demo · QR, cửa và chiều thang ngoài thực địa chưa xác minh.",
+    "    - strong: Tầng F2",
+    "    - text: Mốc 7 / 18",
+    "    - heading \"Đến Thang máy A. Xác nhận chuyển tới tầng F3; kết nối demo chưa khảo sát.\" [level=2]"
+  ],
+  [
+    "    - button \"CITYGYM / RAINBOW Tầng F7 · unit\":",
+    "      - generic: Tầng F7 · unit",
+    "    - paragraph: Chuyển tầng bằng thang máy đứng.",
+    "    - generic: Tầng F7 · unit",
+    "    - paragraph: Dữ liệu demo · QR, cửa và chiều thang ngoài thực địa chưa xác minh.",
+    "    - strong: Tầng F2",
+    "    - text: Mốc 8 / 18",
+    "    - paragraph: Đã xác nhận ở đầu nối. Xác nhận mốc tiếp theo để đổi tầng."
+  ],
+  [
+    "    - strong: Tầng F2",
+    "    - text: Mốc 9 / 18",
+    "    - heading \"Đến Thang máy A. Xác nhận chuyển tới tầng F4; kết nối demo chưa khảo sát.\" [level=2]"
+  ],
+  [
+    "    - strong: Tầng F3",
+    "    - text: Mốc 10 / 18",
+    "    - heading \"Xác nhận đã đến tầng F4, tiếp tục theo hướng tuyến.\" [level=2]",
+    "    - paragraph: Đã xác nhận ở đầu nối. Xác nhận mốc tiếp theo để đổi tầng."
+  ],
+  [
+    "    - strong: Tầng F4",
+    "    - text: Mốc 11 / 18",
+    "    - heading \"Đến Thang máy A. Xác nhận chuyển tới tầng F5; kết nối demo chưa khảo sát.\" [level=2]"
+  ],
+  [
+    "    - strong: Tầng F4",
+    "    - text: Mốc 12 / 18",
+    "    - heading \"Xác nhận đã đến tầng F5, tiếp tục theo hướng tuyến.\" [level=2]",
+    "    - paragraph: Đã xác nhận ở đầu nối. Xác nhận mốc tiếp theo để đổi tầng."
+  ],
+  [
+    "    - strong: Tầng F5",
+    "    - text: Mốc 13 / 18",
+    "    - heading \"Đến Thang máy A. Xác nhận chuyển tới tầng F6; kết nối demo chưa khảo sát.\" [level=2]"
+  ],
+  [
+    "    - strong: Tầng F5",
+    "    - text: Mốc 14 / 18",
+    "    - heading \"Xác nhận đã đến tầng F6, tiếp tục theo hướng tuyến.\" [level=2]",
+    "    - paragraph: Đã xác nhận ở đầu nối. Xác nhận mốc tiếp theo để đổi tầng."
+  ],
+  [
+    "    - heading \"Tìm đường trong tòa nhà\" [level=1]",
+    "    - heading \"Vị trí bắt đầu\" [level=2]",
+    "    - heading \"Bạn muốn đến đâu?\" [level=2]",
+    "    - strong: Tầng F5",
+    "    - text: Mốc 14 / 18",
+    "    - heading \"Xác nhận đã đến tầng F6, tiếp tục theo hướng tuyến.\" [level=2]",
+    "    - paragraph: Đã xác nhận ở đầu nối. Xác nhận mốc tiếp theo để đổi tầng."
+  ],
+  [
+    "    - heading \"Tìm đường trong tòa nhà\" [level=1]",
+    "    - heading \"Vị trí bắt đầu\" [level=2]",
+    "    - heading \"Bạn muốn đến đâu?\" [level=2]",
+    "    - strong: Tầng F6",
+    "    - text: Mốc 16 / 18",
+    "    - heading \"Xác nhận đã đến tầng F7, tiếp tục theo hướng tuyến.\" [level=2]",
+    "    - paragraph: Đã xác nhận ở đầu nối. Xác nhận mốc tiếp theo để đổi tầng."
+  ],
+  [
+    "    - heading \"Tìm đường trong tòa nhà\" [level=1]",
+    "    - heading \"Vị trí bắt đầu\" [level=2]",
+    "    - heading \"Bạn muốn đến đâu?\" [level=2]",
+    "    - strong: Tầng F7",
+    "    - text: Mốc 17 / 18",
+    "    - heading \"Gần Cụm thang máy A, rẽ phải.\" [level=2]"
+  ],
+  [
+    "    - heading \"Tìm đường trong tòa nhà\" [level=1]",
+    "    - heading \"Vị trí bắt đầu\" [level=2]",
+    "    - heading \"Bạn muốn đến đâu?\" [level=2]",
+    "    - strong: Tầng F7",
+    "    - text: Mốc 18 / 18",
+    "    - heading \"Đến điểm tiếp cận đích demo; vị trí cửa thật chưa được khảo sát.\" [level=2]"
+  ],
+  [
+    "    - heading \"Tìm đường trong tòa nhà\" [level=1]",
+    "    - heading \"Vị trí bắt đầu\" [level=2]",
+    "    - heading \"Bạn muốn đến đâu?\" [level=2]",
+    "    - strong: Tầng F7",
+    "    - heading \"Bạn đã đến CITYGYM / RAINBOW\" [level=2]"
+  ]
+]

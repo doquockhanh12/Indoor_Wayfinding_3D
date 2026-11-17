@@ -1,0 +1,200 @@
+[
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F1",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F2",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F2",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F3",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F3",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F4",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F4",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F5",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F5",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F6",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F6",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F7",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F7",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F8",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F8",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F9",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  },
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F9",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F10",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  }
+]

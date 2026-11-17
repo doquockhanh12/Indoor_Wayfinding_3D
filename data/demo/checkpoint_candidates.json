@@ -1,0 +1,1438 @@
+{
+  "FB": [
+    {
+      "feature_id": "LIFT_B_W",
+      "name": "Thang máy B Tây",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_W",
+      "point": [
+        87.38155139192473,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Two ground-level west elevator pictograms beside basement entrance; mezzanine elevator pictures excluded; source checked against original Website-Map-01-1.png before F1 comparison.",
+      "source_uncertainty": "Source group envelope, not individual shaft/door survey. Inter-floor identity/registration unresolved; do not move this feature alone to a target core.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_E",
+      "name": "Thang máy B Đông",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_E",
+      "point": [
+        91.88155139192472,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Ground-level east elevator bank separated from lobby; same north facade; source checked against original Website-Map-01-1.png before F1 comparison.",
+      "source_uncertainty": "Source group envelope, not individual shaft/door survey. Inter-floor identity/registration unresolved; do not move this feature alone to a target core.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ENTRANCE_PARKING",
+      "name": "Cửa hầm nối bãi xe",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        89.63155139192472,
+        86.95652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Straight supported entrance threshold. No downward yellow parking spur; stop indoor model here",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_NE",
+      "name": "Thoát hiểm Đông Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_NE",
+      "point": [
+        113.88155139192473,
+        70.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Visible staircase and green exit symbol beside Long Monaco, common facade/frame; source checked against original Website-Map-01-1.png before F1 comparison.",
+      "source_uncertainty": "Source group envelope, not individual shaft/door survey. Inter-floor identity/registration unresolved; do not move this feature alone to a target core.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_A",
+      "name": "Thang máy A",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        39.1565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Two original ground-level elevator symbols beside Jollibee, common east projecting core; source checked against original Website-Map-01-1.png before F1 comparison.",
+      "source_uncertainty": "Source group envelope, not individual shaft/door survey. Inter-floor identity/registration unresolved; do not move this feature alone to a target core.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A",
+      "name": "Thang cuốn A",
+      "source_role": "escalator",
+      "core_id": "ESC_A_E",
+      "point": [
+        90.79889573905874,
+        36.67987218918258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Basement east retail-side Zone A run matched to F1 eastern A escalator after B-bank/NE floor calibration. Event Hall/Phuc Long hidden corners retained.",
+      "source_uncertainty": "Cross-floor east-A identity inferred from relative location to east lift/tenant spine; no new basement well or hidden opening asserted.",
+      "distance_to_walkable": 0.0
+    }
+  ],
+  "F1": [
+    {
+      "feature_id": "STAIR_N",
+      "name": "Thang thoát hiểm Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_N",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Stair bay between shared source dividers; attaches north wall and tenant boundary",
+      "source_uncertainty": "Door into tenant not explicitly shown",
+      "distance_to_walkable": 31.926321429190686
+    },
+    {
+      "feature_id": "STAIR_W",
+      "name": "Thang thoát hiểm Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_W",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Source west stair bay constrained by outer facade and shared landing",
+      "source_uncertainty": "",
+      "distance_to_walkable": 19.9
+    },
+    {
+      "feature_id": "STAIR_NE",
+      "name": "Thang thoát hiểm Đông Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_NE",
+      "point": [
+        113.88155139192473,
+        70.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Source stair bay on common east outer wall; same boundaries as ELISE/DONG HAI/service strip",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_A",
+      "name": "Cụm thang máy A",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "User requested F1 A bank reduced to calibrated basement A envelope; shared east perimeter held fixed.",
+      "source_uncertainty": "Relative schematic envelope; not a surveyed shaft dimension.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SW",
+      "name": "Thang thoát hiểm trước Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SW",
+      "point": [
+        34.53155139192472,
+        10.218936692509258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Bay defined by the same four graph edges as the STARBUCKS recess and front facade",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SE",
+      "name": "Thang thoát hiểm trước Đông",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SE",
+      "point": [
+        95.13155139192473,
+        8.259754670542867
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Bay shares ALDO/Highlands walls and stepped front facade; no independently overlaid clipping rectangle",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_B",
+      "name": "Thang cuốn B",
+      "source_role": "escalator",
+      "core_id": "ESC_B",
+      "point": [
+        79.23155139192473,
+        61.8565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Plan run inferred within source rectangular stair bay, sharing its edges rather than using the tilted decorative silhouette",
+      "source_uncertainty": "Exact tread and landing dimensions unknown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_W",
+      "name": "Thang cuốn A Tây",
+      "source_role": "escalator",
+      "core_id": "ESC_A_W",
+      "point": [
+        41.3452280228889,
+        30.728773297972197
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Floor-level source run location and observed extent; separate structure from tenant footprints",
+      "source_uncertainty": "Plan extent inferred from illustrated flights; precise landing threshold unverified",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_E",
+      "name": "Thang cuốn A Đông",
+      "source_role": "escalator",
+      "core_id": "ESC_A_E",
+      "point": [
+        90.79889573905874,
+        26.97987218918258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Floor-level source run location and observed extent; separate structure from tenant footprints",
+      "source_uncertainty": "Plan extent inferred from illustrated flights; precise landing threshold unverified",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "DOOR_SW",
+      "name": "Cửa trước Tây",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        39.28155139192472,
+        6.54934583757988
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Scope interface between source facade nodes, outside areas omitted",
+      "source_uncertainty": "Interface zone, not measured door-leaf width",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "DOOR_SE",
+      "name": "Cửa trước Đông",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        90.88155139192473,
+        6.201655198628422
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Scope interface between source facade nodes, outside areas omitted",
+      "source_uncertainty": "Interface zone, not measured door-leaf width",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "DOOR_E",
+      "name": "Cửa nối khu xe Đông",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        118.23155139192473,
+        37.806521141721205
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Scope interface between source facade nodes, outside areas omitted",
+      "source_uncertainty": "Interface zone, not measured door-leaf width",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "DOOR_N_SERVICE",
+      "name": "Cửa/kết nối khu nhập hàng",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Scope interface between source facade nodes, outside areas omitted",
+      "source_uncertainty": "Interface zone, not measured door-leaf width",
+      "distance_to_walkable": 38.20000000000001
+    },
+    {
+      "feature_id": "LIFT_B_W",
+      "name": "Thang máy B Tây",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_W",
+      "point": [
+        87.38155139192473,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Observed bank envelope at rear facade; landing faces aisle between CHAGEE and ELISE",
+      "source_uncertainty": "Group envelope, not surveyed individual shafts",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_E",
+      "name": "Thang máy B Đông",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_E",
+      "point": [
+        94.98155139192473,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Observed bank envelope at rear facade; landing faces aisle between CHAGEE and ELISE",
+      "source_uncertainty": "Group envelope, not surveyed individual shafts",
+      "distance_to_walkable": 0.0
+    }
+  ],
+  "F2": [
+    {
+      "feature_id": "STAIR_N",
+      "name": "Thoát hiểm Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_N",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Source northern stair recess, exact shared Decathlon nodes; footprint standardized to current F1 by user instruction.",
+      "source_uncertainty": "Relative group envelope; individual doors and internal shaft partitions not surveyed.",
+      "distance_to_walkable": 15.388457090220008
+    },
+    {
+      "feature_id": "LIFT_B_W",
+      "name": "Thang máy B Tây",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_W",
+      "point": [
+        87.38155139192473,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "West source elevator bank along north lobby",
+      "source_uncertainty": "Source group envelope; exact doors/internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_E",
+      "name": "Thang máy B Đông",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_E",
+      "point": [
+        91.88155139192472,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "East source elevator bank; central north lobby preserved",
+      "source_uncertainty": "Source group envelope; exact doors/internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ENTRANCE_PARKING",
+      "name": "Cửa nối bãi xe",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Source labelled entrance; model stops here, external parking/ramp omitted",
+      "source_uncertainty": "",
+      "distance_to_walkable": 1.7212187231052665e-09
+    },
+    {
+      "feature_id": "STAIR_W",
+      "name": "Thoát hiểm Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_W",
+      "point": [
+        5.656551391924724,
+        48.456521141721204
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Source west stair frame and adjacent landing attached to common facade; footprint standardized to current F1 by user instruction.",
+      "source_uncertainty": "Relative group envelope; individual doors and internal shaft partitions not surveyed.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_NE",
+      "name": "Thoát hiểm Đông Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_NE",
+      "point": [
+        115.33155139192473,
+        70.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Source northeast stair bay beside Marc, shared outside wall",
+      "source_uncertainty": "Source group envelope; exact doors/internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_A",
+      "name": "Thang máy A",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_A",
+      "point": [
+        115.33155139096237,
+        43.5565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "East source elevator group beneath WC, common facade and landing front; footprint standardized to current F1 by user instruction.",
+      "source_uncertainty": "Relative group envelope; individual doors and internal shaft partitions not surveyed.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SW",
+      "name": "Thoát hiểm trước Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SW",
+      "point": [
+        33.78155139096236,
+        13.856521141721206
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Source front stair identity retained; user-required shared F1 envelope applied with Matsumoto/FILA/Maxxsport common boundaries.",
+      "source_uncertainty": "Group footprint only; stair flights, door leaves and fire-route accessibility not surveyed.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SE",
+      "name": "Thoát hiểm trước Đông",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SE",
+      "point": [
+        95.13155139192473,
+        10.346491451411548
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Source front stair identity retained; user-required shared F1 envelope applied with Matsumoto/FILA/Maxxsport common boundaries.",
+      "source_uncertainty": "Group footprint only; stair flights, door leaves and fire-route accessibility not surveyed.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_W",
+      "name": "Thang cuốn A W",
+      "source_role": "escalator",
+      "core_id": "ESC_A_W",
+      "point": [
+        36.861403975560194,
+        35.128773297972195
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Separate source stair run crosses its own well; original surrounding shop footprint unaffected",
+      "source_uncertainty": "Exact ramp inclination/landing limits unknown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_E",
+      "name": "Thang cuốn A E",
+      "source_role": "escalator",
+      "core_id": "ESC_A_E",
+      "point": [
+        90.79889573905874,
+        36.67987218918258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Separate source stair run crosses its own well; original surrounding shop footprint unaffected",
+      "source_uncertainty": "Exact ramp inclination/landing limits unknown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_B",
+      "name": "Thang cuốn B",
+      "source_role": "escalator",
+      "core_id": "ESC_B",
+      "point": [
+        75.13155139192472,
+        60.456521141721204
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Separate escalator overlay at original Zone B; Jockey/Vera corners remain complete underneath",
+      "source_uncertainty": "Actual opening is not separately drawn; intentional illustrative overlap with reconstructed tenant ground edge",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ACCESS_FRONT_SW",
+      "name": "Lối tiếp cận thang trước Tây",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        33.78155139192472,
+        13.856521141721206
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Visible source white neck and rear landing door; threshold interpreted, internal stair flights retained separately.",
+      "source_uncertainty": "Not a surveyed door width/direction or fire-route certification.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ACCESS_FRONT_SE",
+      "name": "Lối tiếp cận thang trước Đông",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        96.20655139192473,
+        10.339247897857911
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "Visible source white neck and rear landing door; threshold interpreted, internal stair flights retained separately.",
+      "source_uncertainty": "Not a surveyed door width/direction or fire-route certification.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ACCESS_NE",
+      "name": "Lối vào thang thoát hiểm Đông Bắc",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        113.18155139192473,
+        70.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "User-confirmed NE stair approach through horizontal passage below MARC; schematic door threshold on existing south stair edge.",
+      "source_uncertainty": "Door location interpreted within source front landing; exact leaf width/direction not measured.",
+      "distance_to_walkable": 0.0
+    }
+  ],
+  "F3": [
+    {
+      "feature_id": "STAIR_N",
+      "name": "Thoát hiểm Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_N",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [693.4057896327319, 450.961649541719, 790.5547083749624, 531.8388504064272], \"observed\": \"Visible upper stair recess; footprint attached to rear wall, symbols excluded from tenant outline\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 10.882758620689653
+    },
+    {
+      "feature_id": "LIFT_B_W",
+      "name": "Thang máy B Tây",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_W",
+      "point": [
+        87.38155139192473,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [1161.9618857739888, 513.024618946294, 1216.3928914855028, 578.6208704782995], \"observed\": \"West bank of four source elevator pictograms; rectangular bank on left side of the north lobby\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_E",
+      "name": "Thang máy B Đông",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_E",
+      "point": [
+        91.88155139192472,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [1246.5461824192332, 524.3205987333191, 1300.9771881307472, 589.9168502653247], \"observed\": \"East bank of source elevator pictograms; separate from the traversable central lobby\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ENTRANCE_PARKING",
+      "name": "Cửa nối bãi xe",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        89.63155139192472,
+        87.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [1216.3928914855028, 517.1794620863492, 1269.8657226980135, 524.3205987333191], \"observed\": \"Interior limit at source-labelled parking entrance; external parking and ramp excluded\", \"inferred\": \"Exact door hardware unshown\", \"decision\": \"Source wall graph, supported shape and dividers retained through structural calibration\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Exact door hardware unshown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_W",
+      "name": "Thoát hiểm Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_W",
+      "point": [
+        5.656551391924724,
+        48.456521141721204
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [198.23813716042025, 741.0560261766391, 275.79853955684746, 814.093912098175], \"observed\": \"West stair bay at end of source service wing; exterior and landing edges reused\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_NE",
+      "name": "Thoát hiểm Đông Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_NE",
+      "point": [
+        113.88155139192473,
+        70.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [1405.5518036349667, 647.0964980967649, 1500.6843305624789, 725.0927522749008], \"observed\": \"Stair at curved rear-right facade; perimeter and lower service boundary shared\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_A",
+      "name": "Thang máy A",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [1272.2938590654608, 959.0430506631697, 1381.3022064487227, 1024.9635066654637], \"observed\": \"Two source elevator pictograms at lower end of east WC strip, attached to same facade\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SW",
+      "name": "Thoát hiểm trước Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SW",
+      "point": [
+        33.78155139192472,
+        13.856521141721206
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [295.89635776220246, 1180.9148839667284, 398.42149284038544, 1292.9794710097474], \"observed\": \"Source front-west bay uses the exact same vertices as adjoining tenant recess and front facade\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SE",
+      "name": "Thoát hiểm trước Đông",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SE",
+      "point": [
+        95.13155139192473,
+        8.259754670542867
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [989.0986969352966, 1300.0840251193908, 1075.69689988537, 1384.7755366353426], \"observed\": \"Source front-east bay uses the same tenant recess corners and exterior baseline\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_W",
+      "name": "Thang cuốn A 1",
+      "source_role": "escalator",
+      "core_id": "ESC_A_W",
+      "point": [
+        39.04522802288891,
+        26.328773297972198
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [486.5069789473195, 975.4980467294058, 573.3441041446712, 1092.4319832272051], \"observed\": \"Floor-level escalator run over separate well; intentional structural overlay\", \"inferred\": \"Inclination and exact landing lengths not measurable\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Inclination and exact landing lengths not measurable",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_E",
+      "name": "Thang cuốn A 2",
+      "source_role": "escalator",
+      "core_id": "ESC_A_E",
+      "point": [
+        89.5989351264279,
+        26.97987218918258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [981.4456512119096, 1038.705073739337, 1068.2827764092615, 1155.6390102371363], \"observed\": \"Floor-level escalator run over separate well; intentional structural overlay\", \"inferred\": \"Inclination and exact landing lengths not measurable\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Inclination and exact landing lengths not measurable",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_B",
+      "name": "Thang cuốn B",
+      "source_role": "escalator",
+      "core_id": "ESC_B",
+      "point": [
+        75.13155139192472,
+        60.456521141721204
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-04.png\", \"region_px\": [912.8130645128596, 725.0640227381357, 1015.4845355512767, 771.8565627194379], \"observed\": \"Explicit source architectural escalator retained separately; underlying tenant wall restored before drawing\", \"inferred\": \"Landings supported by visible bay, precise door/run dimensions unknown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Landings supported by visible bay, precise door/run dimensions unknown",
+      "distance_to_walkable": 0.0
+    }
+  ],
+  "F4": [
+    {
+      "feature_id": "STAIR_N",
+      "name": "Thoát hiểm Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_N",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [701.5521196395199, 472.8844489418492, 792.0594505303743, 550.1905504611484], \"observed\": \"Visible upper stair recess; footprint attached to rear wall, symbols excluded from tenant outline\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 9.961111111111112
+    },
+    {
+      "feature_id": "LIFT_B_W",
+      "name": "Thang máy B Tây",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_W",
+      "point": [
+        87.38155139192473,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [1149.7191443069191, 532.2447297522103, 1201.9985568513935, 595.2480391782461], \"observed\": \"West bank of four source elevator pictograms; rectangular bank on left side of the north lobby\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_E",
+      "name": "Thang máy B Đông",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_E",
+      "point": [
+        91.88155139192472,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [1240.2979445646386, 544.3412575644057, 1292.577357109113, 607.3445669904415], \"observed\": \"East bank of source elevator pictograms; separate from the traversable central lobby\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ENTRANCE_PARKING",
+      "name": "Cửa nối bãi xe",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        89.63155139192472,
+        87.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [1201.9985568513935, 536.235336865512, 1262.6956910447107, 544.3412575644057], \"observed\": \"Interior limit at source-labelled parking entrance; external parking and ramp excluded\", \"inferred\": \"Exact door hardware unshown\", \"decision\": \"Source wall graph, supported shape and dividers retained through structural calibration\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Exact door hardware unshown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_W",
+      "name": "Thoát hiểm Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_W",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [208.60787960146223, 758.4490074987109, 287.77142150569193, 829.2233246850078], \"observed\": \"West stair bay at end of source service wing; exterior and landing edges reused\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 19.9
+    },
+    {
+      "feature_id": "STAIR_NE",
+      "name": "Thoát hiểm Đông Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_NE",
+      "point": [
+        113.88155139192473,
+        70.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [1391.2777062361529, 657.9847445522539, 1484.1941822983263, 743.9740056160884], \"observed\": \"Stair at curved rear-right facade; perimeter and lower service boundary shared\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_A",
+      "name": "Thang máy A",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [1263.2872903342059, 969.0506453054456, 1365.185260702719, 1031.9912243662984], \"observed\": \"Two source elevator pictograms at lower end of east WC strip, attached to same facade\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SW",
+      "name": "Thoát hiểm trước Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SW",
+      "point": [
+        33.78155139192472,
+        13.856521141721206
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [299.9966412749893, 1179.2838990450166, 404.34822004522744, 1297.7375578988167], \"observed\": \"Source front-west bay uses the exact same vertices as adjoining tenant recess and front facade\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SE",
+      "name": "Thoát hiểm trước Đông",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SE",
+      "point": [
+        97.73155139192473,
+        10.328972157074947
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [978.8707421756294, 1297.2498890524978, 1068.1901741922263, 1387.7756308926837], \"observed\": \"Source front-east bay uses the same tenant recess corners and exterior baseline\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_W",
+      "name": "Thang cuốn A 1",
+      "source_role": "escalator",
+      "core_id": "ESC_A_W",
+      "point": [
+        39.0452280228889,
+        26.328773297972198
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [499.96128551126924, 979.0794906691143, 583.3658420324106, 1091.3911671980798], \"observed\": \"Floor-level escalator run over separate well; intentional structural overlay\", \"inferred\": \"Inclination and exact landing lengths not measurable\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Inclination and exact landing lengths not measurable",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_E",
+      "name": "Thang cuốn A 2",
+      "source_role": "escalator",
+      "core_id": "ESC_A_E",
+      "point": [
+        90.79889573905874,
+        26.97987218918258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [976.0042079015717, 1038.026445584364, 1059.4087644227131, 1150.3381221133295], \"observed\": \"Floor-level escalator run over separate well; intentional structural overlay\", \"inferred\": \"Inclination and exact landing lengths not measurable\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Inclination and exact landing lengths not measurable",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_B",
+      "name": "Thang cuốn B",
+      "source_role": "escalator",
+      "core_id": "ESC_B",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-05.png\", \"region_px\": [918.4999204284716, 723.1894939960112, 1015.9138951779298, 769.644540569476], \"observed\": \"Explicit source architectural escalator retained separately; underlying tenant wall restored before drawing\", \"inferred\": \"F4 source does not reveal shaft opening boundary; structure overlaps ACE intentionally\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "F4 source does not reveal shaft opening boundary; structure overlaps ACE intentionally",
+      "distance_to_walkable": 8.219230769230776
+    }
+  ],
+  "F5": [
+    {
+      "feature_id": "STAIR_N",
+      "name": "Thoát hiểm Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_N",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [727.1514303191822, 312.02289366357854, 825.9729950911616, 394.29258484804495], \"observed\": \"Visible upper stair recess; footprint attached to rear wall, symbols excluded from tenant outline\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 9.799999999999997
+    },
+    {
+      "feature_id": "LIFT_B_W",
+      "name": "Thang máy B Tây",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_W",
+      "point": [
+        87.38155139192473,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [1184.9843376251263, 372.645010127074, 1240.3525005050094, 439.3706546684092], \"observed\": \"West bank of four source elevator pictograms; rectangular bank on left side of the north lobby\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_E",
+      "name": "Thang máy B Đông",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_E",
+      "point": [
+        91.88155139192472,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [1273.991868620941, 384.53169962972026, 1329.360031500824, 451.25734417105537], \"observed\": \"East bank of source elevator pictograms; separate from the traversable central lobby\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ENTRANCE_PARKING",
+      "name": "Cửa nối bãi xe",
+      "source_role": "entrance",
+      "core_id": "",
+      "point": [
+        89.63155139192472,
+        87.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [1240.3525005050094, 376.8713886169038, 1297.712909368979, 384.53169962972026], \"observed\": \"Interior limit at source-labelled parking entrance; external parking and ramp excluded\", \"inferred\": \"Exact door hardware unshown\", \"decision\": \"Source wall graph, supported shape and dividers retained through structural calibration\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Exact door hardware unshown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_W",
+      "name": "Thoát hiểm Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_W",
+      "point": [
+        5.656551391924724,
+        48.456521141721204
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [234.06789666716404, 592.8470977835875, 311.9747103675659, 667.0104275410754], \"observed\": \"West stair bay at end of source service wing; exterior and landing edges reused\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_NE",
+      "name": "Thoát hiểm Đông Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_NE",
+      "point": [
+        113.88155139192473,
+        70.35652114172122
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [1435.527425573914, 499.82907615860654, 1529.1232457147705, 583.1719711091108], \"observed\": \"Stair at curved rear-right facade; perimeter and lower service boundary shared\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_A",
+      "name": "Thang máy A",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [1308.4722227988916, 802.2213209284669, 1413.3504050489735, 865.8179056405456], \"observed\": \"Two source elevator pictograms at lower end of east WC strip, attached to same facade\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SW",
+      "name": "Thoát hiểm trước Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SW",
+      "point": [
+        33.78155139192472,
+        13.856521141721206
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [329.6097415754748, 1022.035490173349, 430.22507836312195, 1133.7676586722762], \"observed\": \"Source front-west bay uses the exact same vertices as adjoining tenant recess and front facade\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SE",
+      "name": "Thoát hiểm trước Đông",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SE",
+      "point": [
+        97.73155139192473,
+        10.328972157074947
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [1012.0008125433868, 1137.420222887753, 1102.4219967726378, 1224.7668705314231], \"observed\": \"Source front-east bay uses the same tenant recess corners and exterior baseline\", \"inferred\": \"Group envelope; exact door leaves and internal subdivisions not shown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope; exact door leaves and internal subdivisions not shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_W",
+      "name": "Thang cuốn A 1",
+      "source_role": "escalator",
+      "core_id": "ESC_A_W",
+      "point": [
+        39.0452280228889,
+        26.328773297972198
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [514.3936994496116, 805.0993295989077, 602.7259290143269, 924.0465575173239], \"observed\": \"Floor-level escalator run over separate well; intentional structural overlay\", \"inferred\": \"Inclination and exact landing lengths not measurable\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Inclination and exact landing lengths not measurable",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_E",
+      "name": "Thang cuốn A 2",
+      "source_role": "escalator",
+      "core_id": "ESC_A_E",
+      "point": [
+        90.79889573905872,
+        26.97987218918258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [1019.8318445787917, 869.6587621812482, 1108.164074143507, 988.6059900996644], \"observed\": \"Floor-level escalator run over separate well; intentional structural overlay\", \"inferred\": \"Inclination and exact landing lengths not measurable\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Inclination and exact landing lengths not measurable",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_B",
+      "name": "Thang cuốn B",
+      "source_role": "escalator",
+      "core_id": "ESC_B",
+      "point": [
+        75.13155139192472,
+        60.456521141721204
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-06.png\", \"region_px\": [961.0190675646545, 578.3133299789545, 1061.7100962423385, 620.9832400741332], \"observed\": \"Explicit source architectural escalator retained separately; underlying tenant wall restored before drawing\", \"inferred\": \"Landings supported by visible bay, precise door/run dimensions unknown\", \"decision\": \"Canonical shared shaft frame; source neighboring walls rebuilt\", \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Landings supported by visible bay, precise door/run dimensions unknown",
+      "distance_to_walkable": 0.0
+    }
+  ],
+  "F6": [
+    {
+      "feature_id": "LIFT_A",
+      "name": "Cụm thang máy A",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        39.1565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": [1254.9467297649417, 833.6267293115917, 1336.4093065472318, 874.3551317255669], \"observed\": \"Paired lift pictograms in visible east bank attached to cinema-side corner; lower landing faces main hall\", \"inferred\": \"Group outline; no individual car dimensions\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Relative schematic envelope; not a surveyed shaft dimension.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_N",
+      "name": "Thang thoát hiểm Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_N",
+      "point": [
+        42.23155139192473,
+        80.65652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": [1243.7910679932554, 227.385581516799, 1243.7910679932554, 227.385581516799], \"observed\": \"Upper escape pictogram; actual stair envelope omitted in source.\", \"inferred\": \"Source-located symbol only; not a verified door, landing or shaft. No invented path through CGV.\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\", \"geometry_basis\": \"Explicit user instruction: copy F1 axis footprints into CGV and provide east Zone A lobby access. These footprints are not measured from cinema symbols.\"}",
+      "source_uncertainty": "Door into tenant not explicitly shown",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_NE",
+      "name": "Thang thoát hiểm Đông Bắc",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_NE",
+      "point": [
+        112.43155139192473,
+        73.8065211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": [1416.6278506233045, 526.0887307281855, 1416.6278506233045, 526.0887307281855], \"observed\": \"Escape symbol on east cinema side; no shaft/room footprint shown.\", \"inferred\": \"Source-located symbol only; not a verified door, landing or shaft. No invented path through CGV.\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\", \"geometry_basis\": \"Explicit user instruction: copy F1 axis footprints into CGV and provide east Zone A lobby access. These footprints are not measured from cinema symbols.\"}",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_W",
+      "name": "Thang thoát hiểm Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_W",
+      "point": [
+        4.281551391924724,
+        48.456521141721204
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": [205.53623062977886, 601.7189561901138, 283.4230786504738, 673.5248250708387], \"observed\": \"Source west-wing stair bay from visible facade and flight extent\", \"inferred\": \"Door location unverified\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SW",
+      "name": "Thang thoát hiểm trước Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SW",
+      "point": [
+        33.48467639192472,
+        13.856521141721206
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": [315.5390458991054, 1027.498302147322, 397.63577581415103, 1091.3380113110395], \"observed\": \"Source front-west flight footprint in shared tenant bay\", \"inferred\": \"Precise door/flight endpoints unknown\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SE",
+      "name": "Thang thoát hiểm trước Đông",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SE",
+      "point": [
+        97.73155139192473,
+        10.328972157074947
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": [956.8907284844329, 1136.8168236701335, 1045.077124181275, 1238.1418099384978], \"observed\": \"Source east front flight and adjacent tenant bay use the same three walls\", \"inferred\": \"Exact door unverified\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_W",
+      "name": "Thang cuốn A Tây",
+      "source_role": "escalator",
+      "core_id": "ESC_A_W",
+      "point": [
+        39.0452280228889,
+        26.328773297972198
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": [490.7593435081146, 820.1085301612227, 561.5198444431734, 908.8722880924947], \"observed\": \"Flight footprint separate from well and tenants; pictorial railing is not a shop boundary\", \"inferred\": \"Landing and direction not verified\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Plan extent inferred from illustrated flights; precise landing threshold unverified",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_E",
+      "name": "Thang cuốn A Đông",
+      "source_role": "escalator",
+      "core_id": "ESC_A_E",
+      "point": [
+        90.70140200472298,
+        26.97987218918258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": [979.2238149523145, 888.3098313185244, 1051.9596716715687, 979.8959051606921], \"observed\": \"Flight footprint separate from well and tenants; pictorial railing is not a shop boundary\", \"inferred\": \"Landing and direction not verified\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Plan extent inferred from illustrated flights; precise landing threshold unverified",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_W",
+      "name": "Thang máy B Tây",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_W",
+      "point": [
+        85.83155139192472,
+        81.0565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": null, \"observed\": \"\", \"inferred\": \"\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\", \"geometry_basis\": \"Explicit user instruction: copy F1 axis footprints into CGV and provide east Zone A lobby access. These footprints are not measured from cinema symbols.\"}",
+      "source_uncertainty": "Group envelope, not surveyed individual shafts",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_E",
+      "name": "Thang máy B Đông",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_E",
+      "point": [
+        93.43155139192473,
+        81.0565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": null, \"observed\": \"\", \"inferred\": \"\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": true, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\", \"geometry_basis\": \"Explicit user instruction: copy F1 axis footprints into CGV and provide east Zone A lobby access. These footprints are not measured from cinema symbols.\"}",
+      "source_uncertainty": "Group envelope, not surveyed individual shafts",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_CGV_EXTRA_N",
+      "name": "Thoát hiểm CGV phía Bắc — ký hiệu bổ sung",
+      "source_role": "escape_stair",
+      "core_id": "",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-07.png\", \"source_bounds\": null, \"observed\": \"\", \"inferred\": \"\", \"decision\": \"Source shape retained within shared structural calibration\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Source-located symbol only; not a verified door, landing or shaft. No invented path through CGV.",
+      "distance_to_walkable": 21.413286713286723
+    }
+  ],
+  "F7": [
+    {
+      "feature_id": "LIFT_A",
+      "name": "Cụm thang máy A",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        39.1565211417212
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-08.png\", \"source_bounds\": [1298.873225679645, 779.0081115762357, 1382.181233087857, 839.8357616383543], \"observed\": \"Original paired bank group within office-side recess, shared east facade; landing below the source bank\", \"inferred\": \"Two car symbols grouped; precise shaft division and door leaves unknown\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Relative schematic envelope; not a surveyed shaft dimension.",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_W",
+      "name": "Thang máy B Tây",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_W",
+      "point": [
+        87.38155139192473,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-08.png\", \"source_bounds\": [1145.934220781127, 317.644957455611, 1214.1281089310523, 415.50582379911543], \"observed\": \"West pair of lift symbols with source envelope in technical-zone recess\", \"inferred\": \"Bank envelope; no individual car sizes inferred\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope, not surveyed individual shafts",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "LIFT_B_E",
+      "name": "Thang máy B Đông",
+      "source_role": "lift_bank",
+      "core_id": "LIFT_B_E",
+      "point": [
+        91.88155139192472,
+        84.00652114172121
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-08.png\", \"source_bounds\": [1248.0278344577118, 331.2792541538729, 1315.2305224748548, 429.00774868477276], \"observed\": \"East pair of lift symbols facing the same observed landing as west bank\", \"inferred\": \"Bank envelope; no individual car sizes inferred\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Group envelope, not surveyed individual shafts",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_W",
+      "name": "Thang thoát hiểm Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_W",
+      "point": null,
+      "status": "BLOCKED_NO_PUBLIC_LANDING",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-08.png\", \"source_bounds\": [212.2220326305931, 571.7189738342483, 283.488981684895, 625.6133499786687], \"observed\": \"Visible stair flight at upper-left wing; CityGym passage continues directly to its right\", \"inferred\": \"Source shows flight/bay; exact doors and travel direction unspecified\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "",
+      "distance_to_walkable": 25.832332370607656
+    },
+    {
+      "feature_id": "STAIR_SW",
+      "name": "Thang thoát hiểm trước Tây",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SW",
+      "point": [
+        33.432332641924724,
+        13.856521141721206
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-08.png\", \"source_bounds\": [315.7004913960215, 1015.7572664376717, 403.9762985317686, 1089.6738800136482], \"observed\": \"Front west stair bay; rectangular footprint beneath drawn tread elevation\", \"inferred\": \"Source shows flight/bay; exact doors and travel direction unspecified\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\", \"close_review_card\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\Final Map\\\\UpperFloors_Aligned\\\\F7\\\\STAIR_SW_source_review.png\"}",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "STAIR_SE",
+      "name": "Thang thoát hiểm trước Đông",
+      "source_role": "escape_stair",
+      "core_id": "STAIR_SE",
+      "point": [
+        97.73155139192473,
+        10.328972157074947
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-08.png\", \"source_bounds\": [981.1388242670549, 1108.0453896541298, 1099.725463364737, 1194.885301823183], \"observed\": \"Front east stair bay shares south return; paired flight symbol kept as one envelope\", \"inferred\": \"Source shows flight/bay; exact doors and travel direction unspecified\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\", \"close_review_card\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\Final Map\\\\UpperFloors_Aligned\\\\F7\\\\STAIR_SE_source_review.png\"}",
+      "source_uncertainty": "",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_W",
+      "name": "Thang cuốn A Tây",
+      "source_role": "escalator",
+      "core_id": "ESC_A_W",
+      "point": [
+        39.0452280228889,
+        26.328773297972198
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-08.png\", \"source_bounds\": [499.8976582738321, 799.7968911159583, 573.5372476222491, 892.1722502033696], \"observed\": \"Plan flight footprint separate from well and CityGym; raised railing does not cut tenant boundary\", \"inferred\": \"Flight extent interpreted; exact landing and direction unknown\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Plan extent inferred from illustrated flights; precise landing threshold unverified",
+      "distance_to_walkable": 0.0
+    },
+    {
+      "feature_id": "ESC_A_E",
+      "name": "Thang cuốn A Đông",
+      "source_role": "escalator",
+      "core_id": "ESC_A_E",
+      "point": [
+        90.70041472640057,
+        26.97987218918258
+      ],
+      "status": "SOURCE_BOUNDARY_CANDIDATE",
+      "active": false,
+      "verified": false,
+      "source_evidence": "{\"source\": \"C:\\\\Users\\\\dquoc\\\\OneDrive\\\\Documents\\\\đồ án GIS 3D\\\\assest\\\\Website-Map-08.png\", \"source_bounds\": [1010.219069896235, 871.0378961283033, 1085.9143878904777, 966.3504049241458], \"observed\": \"Plan flight footprint separate from well and CityGym; raised railing does not cut tenant boundary\", \"inferred\": \"Flight extent interpreted; exact landing and direction unknown\", \"decision\": \"F1 shared shaft frame; neighboring floor/tenant footprint rebuilt\", \"user_authorized_CGV_inference\": false, \"review_pending\": true, \"review_scope\": \"Original full-floor image versus reconstructed floor; feature evidence and mandatory occlusion regressions retained. Exact invisible doors remain unresolved.\"}",
+      "source_uncertainty": "Plan extent inferred from illustrated flights; precise landing threshold unverified",
+      "distance_to_walkable": 0.0
+    }
+  ]
+}

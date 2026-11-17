@@ -1,0 +1,24 @@
+[
+  {
+    "connector_id": "SYNTHETIC_LIFT",
+    "type": "elevator",
+    "direction": "both",
+    "evidence": "Synthetic fixture explicit identity, unrelated to VHM.",
+    "from": {
+      "floor": "F1",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    },
+    "to": {
+      "floor": "F2",
+      "feature_id": "lift",
+      "point": [
+        20,
+        10
+      ]
+    }
+  }
+]

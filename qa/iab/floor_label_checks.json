@@ -1,0 +1,42 @@
+[
+  {
+    "floor": "Tầng FB",
+    "count": 14,
+    "overlaps": []
+  },
+  {
+    "floor": "Tầng F1",
+    "count": 16,
+    "overlaps": []
+  },
+  {
+    "floor": "Tầng F2",
+    "count": 20,
+    "overlaps": []
+  },
+  {
+    "floor": "Tầng F3",
+    "count": 17,
+    "overlaps": []
+  },
+  {
+    "floor": "Tầng F4",
+    "count": 12,
+    "overlaps": []
+  },
+  {
+    "floor": "Tầng F5",
+    "count": 15,
+    "overlaps": []
+  },
+  {
+    "floor": "Tầng F6",
+    "count": 14,
+    "overlaps": []
+  },
+  {
+    "floor": "Tầng F7",
+    "count": 3,
+    "overlaps": []
+  }
+]

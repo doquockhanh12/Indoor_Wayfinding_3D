@@ -1,0 +1,177 @@
+[
+  {
+    "connector_id": "LIFT_A",
+    "type": "elevator",
+    "direction": "both",
+    "cost": 15,
+    "status": "DEMO_SOURCE_LOGICAL",
+    "verified": false,
+    "evidence": "Immutable GPKG 77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42; layers FB/F1; source role lift_bank and core_id LIFT_A; both endpoints on shared LIFT_A / CIRCULATION boundary. Explicit offline floor order FB,F1,F2,F3,F4,F5,F6,F7. Source aligned-core identity only; service operation/public accessibility/shaft doors not field verified.",
+    "from": {
+      "floor": "FB",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        39.1565211417212
+      ]
+    },
+    "to": {
+      "floor": "F1",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ]
+    }
+  },
+  {
+    "connector_id": "LIFT_A",
+    "type": "elevator",
+    "direction": "both",
+    "cost": 15,
+    "status": "DEMO_SOURCE_LOGICAL",
+    "verified": false,
+    "evidence": "Immutable GPKG 77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42; layers F1/F2; source role lift_bank and core_id LIFT_A; both endpoints on shared LIFT_A / CIRCULATION boundary. Explicit offline floor order FB,F1,F2,F3,F4,F5,F6,F7. Source aligned-core identity only; service operation/public accessibility/shaft doors not field verified.",
+    "from": {
+      "floor": "F1",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ]
+    },
+    "to": {
+      "floor": "F2",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139096237,
+        43.5565211417212
+      ]
+    }
+  },
+  {
+    "connector_id": "LIFT_A",
+    "type": "elevator",
+    "direction": "both",
+    "cost": 15,
+    "status": "DEMO_SOURCE_LOGICAL",
+    "verified": false,
+    "evidence": "Immutable GPKG 77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42; layers F2/F3; source role lift_bank and core_id LIFT_A; both endpoints on shared LIFT_A / CIRCULATION boundary. Explicit offline floor order FB,F1,F2,F3,F4,F5,F6,F7. Source aligned-core identity only; service operation/public accessibility/shaft doors not field verified.",
+    "from": {
+      "floor": "F2",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139096237,
+        43.5565211417212
+      ]
+    },
+    "to": {
+      "floor": "F3",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ]
+    }
+  },
+  {
+    "connector_id": "LIFT_A",
+    "type": "elevator",
+    "direction": "both",
+    "cost": 15,
+    "status": "DEMO_SOURCE_LOGICAL",
+    "verified": false,
+    "evidence": "Immutable GPKG 77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42; layers F3/F4; source role lift_bank and core_id LIFT_A; both endpoints on shared LIFT_A / CIRCULATION boundary. Explicit offline floor order FB,F1,F2,F3,F4,F5,F6,F7. Source aligned-core identity only; service operation/public accessibility/shaft doors not field verified.",
+    "from": {
+      "floor": "F3",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ]
+    },
+    "to": {
+      "floor": "F4",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ]
+    }
+  },
+  {
+    "connector_id": "LIFT_A",
+    "type": "elevator",
+    "direction": "both",
+    "cost": 15,
+    "status": "DEMO_SOURCE_LOGICAL",
+    "verified": false,
+    "evidence": "Immutable GPKG 77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42; layers F4/F5; source role lift_bank and core_id LIFT_A; both endpoints on shared LIFT_A / CIRCULATION boundary. Explicit offline floor order FB,F1,F2,F3,F4,F5,F6,F7. Source aligned-core identity only; service operation/public accessibility/shaft doors not field verified.",
+    "from": {
+      "floor": "F4",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ]
+    },
+    "to": {
+      "floor": "F5",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ]
+    }
+  },
+  {
+    "connector_id": "LIFT_A",
+    "type": "elevator",
+    "direction": "both",
+    "cost": 15,
+    "status": "DEMO_SOURCE_LOGICAL",
+    "verified": false,
+    "evidence": "Immutable GPKG 77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42; layers F5/F6; source role lift_bank and core_id LIFT_A; both endpoints on shared LIFT_A / CIRCULATION boundary. Explicit offline floor order FB,F1,F2,F3,F4,F5,F6,F7. Source aligned-core identity only; service operation/public accessibility/shaft doors not field verified.",
+    "from": {
+      "floor": "F5",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        43.5565211417212
+      ]
+    },
+    "to": {
+      "floor": "F6",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        39.1565211417212
+      ]
+    }
+  },
+  {
+    "connector_id": "LIFT_A",
+    "type": "elevator",
+    "direction": "both",
+    "cost": 15,
+    "status": "DEMO_SOURCE_LOGICAL",
+    "verified": false,
+    "evidence": "Immutable GPKG 77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42; layers F6/F7; source role lift_bank and core_id LIFT_A; both endpoints on shared LIFT_A / CIRCULATION boundary. Explicit offline floor order FB,F1,F2,F3,F4,F5,F6,F7. Source aligned-core identity only; service operation/public accessibility/shaft doors not field verified.",
+    "from": {
+      "floor": "F6",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        39.1565211417212
+      ]
+    },
+    "to": {
+      "floor": "F7",
+      "feature_id": "LIFT_A",
+      "point": [
+        115.33155139192473,
+        39.1565211417212
+      ]
+    }
+  }
+]

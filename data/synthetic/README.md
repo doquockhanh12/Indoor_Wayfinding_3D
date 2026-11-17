@@ -1,0 +1,1 @@
+Synthetic 2/5/10-floor buildings each use an explicit independent connector mapping. Never combine mapping across building IDs. sparse_F1_F3.json references the filename-gap scenario. invalid/ fixtures must reject import or return blocking validation errors. None are mall source or actual architecture.

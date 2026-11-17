@@ -1,0 +1,80 @@
+{
+  "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+  "floors": [
+    {
+      "floor": "FB",
+      "filename": "floor_map_FB.geojson",
+      "source_layer": "FB",
+      "count": 39,
+      "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+      "asset_hash": "95e3b81f6bc686cc2814222955d8f4f72ecbcc6dca8ef5f65676ca002476e7b9",
+      "geometry_symmetric_difference": 0
+    },
+    {
+      "floor": "F1",
+      "filename": "floor_map_F1.geojson",
+      "source_layer": "F1",
+      "count": 56,
+      "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+      "asset_hash": "99b843943d9a7a64e5692c77c88fa3eeaf2abca8ef6142d78fa54068b1b35901",
+      "geometry_symmetric_difference": 0
+    },
+    {
+      "floor": "F2",
+      "filename": "floor_map_F2.geojson",
+      "source_layer": "F2",
+      "count": 73,
+      "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+      "asset_hash": "3e02268bc15cb91d14a5db551b4b2f16bdd94324ef7c84ddd11463523d177680",
+      "geometry_symmetric_difference": 0
+    },
+    {
+      "floor": "F3",
+      "filename": "floor_map_F3.geojson",
+      "source_layer": "F3",
+      "count": 54,
+      "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+      "asset_hash": "74875e5a9051950dd9a411d584110cadae95445c062c4ccc05c240e2148bb09d",
+      "geometry_symmetric_difference": 0
+    },
+    {
+      "floor": "F4",
+      "filename": "floor_map_F4.geojson",
+      "source_layer": "F4",
+      "count": 47,
+      "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+      "asset_hash": "58a74e51655d32c85a8794cd6cb6865194429204bddbfba49fa02ceb78c6e03a",
+      "geometry_symmetric_difference": 0
+    },
+    {
+      "floor": "F5",
+      "filename": "floor_map_F5.geojson",
+      "source_layer": "F5",
+      "count": 47,
+      "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+      "asset_hash": "c2909ede5730923e88a2790fbb966e51e793d447c91cac18980331449078a42b",
+      "geometry_symmetric_difference": 0
+    },
+    {
+      "floor": "F6",
+      "filename": "floor_map_F6.geojson",
+      "source_layer": "F6",
+      "count": 49,
+      "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+      "asset_hash": "0f1c1f32efcf88d6184e795a3b3197a26f1a237e3ed9ae11dd162055af5a4e79",
+      "geometry_symmetric_difference": 0
+    },
+    {
+      "floor": "F7",
+      "filename": "floor_map_F7.geojson",
+      "source_layer": "F7",
+      "count": 18,
+      "source_hash": "77e70845d54cc926870bef20921b4c4b2e542cf0af4e4acbe9b36293d1f3bb42",
+      "asset_hash": "b80677664617ae6fcb766b52cf8dbf77f7216de8b39f1206017ad7d264cc3f33",
+      "geometry_symmetric_difference": 0
+    }
+  ],
+  "connector_mapping": "connector_mapping.json",
+  "checkpoints_active": 0,
+  "field_status": "UNVERIFIED"
+}

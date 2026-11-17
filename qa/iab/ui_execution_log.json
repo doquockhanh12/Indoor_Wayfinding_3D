@@ -1,0 +1,48 @@
+[
+  {
+    "id": "F5_publish",
+    "status": "PASS",
+    "actual": "Preview reported only SUSHIX geometry changed. GPKG #9 published; #6 archived. Other seven version IDs unchanged.",
+    "evidence": "f5_published.jpg"
+  },
+  {
+    "id": "F5_rollback",
+    "status": "PASS",
+    "actual": "UI rollback restored version #6, archived #9; seven other IDs unchanged.",
+    "evidence": "f5_rollback.jpg"
+  },
+  {
+    "id": "TST-12-invalid",
+    "status": "PASS",
+    "actual": "UI rejected outside-walkable checkpoint; list unchanged.",
+    "evidence": "checkpoint_invalid.jpg"
+  },
+  {
+    "id": "TST-05-UI",
+    "status": "PASS",
+    "actual": "New FB checkpoint to CITYGYM F7, cart enabled; observed elevator confirmations through all floors and arrival on F7.",
+    "evidence": "fb_f7_cart.jpg"
+  },
+  {
+    "case": "QR disabled during route",
+    "result": {
+      "checkpoint": "9",
+      "disabled": true,
+      "journeyHidden": true,
+      "position": "Đã xác nhận: QA UI hành lang FB · FB · Chưa khảo sát thực địa",
+      "remaining": "Còn 18 đơn vị sơ đồ"
+    },
+    "evidence": "checkpoint_invalidated_fixed.jpg"
+  },
+  {
+    "case": "QR disabled regression fresh resources",
+    "result": {
+      "checkpoint": "",
+      "disabled": true,
+      "journeyHidden": true,
+      "position": "Vị trí đã hết hiệu lực. Quét lại checkpoint và tính tuyến mới.",
+      "remaining": "Đơn vị sơ đồ"
+    },
+    "evidence": "checkpoint_invalidated_fixed.jpg"
+  }
+]

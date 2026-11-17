@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="124.713" timestamp="2026-11-17T12:44:50.801460+07:00" hostname="DESKTOP-2PVV6Q2"><testcase classname="qa.test_acceptance_lifecycle.AcceptanceLifecycle" name="test_TST02_TST08_history_and_unaffected_floor_routes" time="63.723"><failure message="AssertionError: 'draft' != 'archived'&#10;- draft&#10;+ archived&#10; : Old published version must remain available for UI rollback">self = &lt;test_acceptance_lifecycle.AcceptanceLifecycle testMethod=test_TST02_TST08_history_and_unaffected_floor_routes&gt;
+
+    def test_TST02_TST08_history_and_unaffected_floor_routes(self):
+        before={f.code:f.published_id for f in self.mall.floors.all()}
+        affected=self.route(self.cp('F3'),'F7')
+        unchanged=self.route(self.cp('F1'),'F2')
+        raw=json.loads((ROOT/'data/demo/floor_map_F5.geojson').read_text(encoding='utf8'))
+        # Change a real source unit's metadata in an isolated draft, retaining every geometry.
+        unit=next(x for x in raw['features'] if x['properties'].get('role')=='tenant')
+        unit['properties']['name']+=' QA VERSION'
+        upload=self.client.post(f'/api/admin/buildings/{self.mall.id}/imports',{'files':SimpleUploadedFile('floor_map_F5.geojson',json.dumps(raw).encode())})
+        self.assertEqual(upload.status_code,201,upload.content)
+        vid=upload.json()['results'][0]['id']
+        self.assertEqual(self.send('post',f'/api/admin/versions/{vid}/publish',{}).status_code,200)
+        after={f.code:f.published_id for f in self.mall.floors.all()}
+        self.assertEqual({k:v for k,v in before.items() if k!='F5'},{k:v for k,v in after.items() if k!='F5'})
+        self.assertTrue(self.guest.get(f'/api/public/routes/{affected["id"]}').json()['stale'])
+        self.assertFalse(self.guest.get(f'/api/public/routes/{unchanged["id"]}').json()['stale'])
+        old=self.client.get(f'/api/admin/versions/{before["F5"]}').json()
+&gt;       self.assertEqual(old['status'],'archived','Old published version must remain available for UI rollback')
+E       AssertionError: 'draft' != 'archived'
+E       - draft
+E       + archived
+E        : Old published version must remain available for UI rollback
+
+qa\test_acceptance_lifecycle.py:75: AssertionError</failure></testcase><testcase classname="qa.test_acceptance_lifecycle.AcceptanceLifecycle" name="test_TST05_TST17_all_eight_public_routes_and_QR" time="37.470" /><testcase classname="qa.test_acceptance_lifecycle.AcceptanceLifecycle" name="test_TST09_route_session_is_private_and_building_scoped" time="3.247" /><testcase classname="qa.test_acceptance_lifecycle.AcceptanceLifecycle" name="test_TST12_move_disable_delete_preserve_geometry" time="8.092" /></testsuite></testsuites>

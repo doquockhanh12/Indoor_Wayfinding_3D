@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="49" time="102.161" timestamp="2026-11-17T23:08:32.333590+07:00" hostname="DESKTOP-2PVV6Q2"><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST09_admin_and_guest_cannot_manage_accounts" time="8.246" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST09_guest_and_owner_denied_all_GIS_mutations" time="5.562" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST14_change_password_invalidates_other_sessions" time="35.153" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST14_csrf_is_enforced_with_valid_admin_session" time="4.893" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST14_expired_reset_and_session_rejected" time="5.942" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST14_login_rate_limit" time="22.322" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST18_django_privilege_bypass_and_public_signup_denied" time="2.873"><failure message="django.db.utils.IntegrityError: CHECK constraint failed: no_django_privileges">self = &lt;django.db.backends.utils.CursorWrapper object at 0x000001B0E778F590&gt;
+sql = 'UPDATE "accounts_user" SET "password" = %s, "last_login" = %s, "is_superuser" = %s, "username" = %s, "first_name" = %...staff" = %s, "is_active" = %s, "date_joined" = %s, "role" = %s, "created_by_id" = NULL WHERE "accounts_user"."id" = %s'
+params = ('pbkdf2_sha256$1000000$u1heKp55sY9phK6s02dDY5$JdNqPaxrVXL/qfAyuKvudH+vbBZFUEtCjxkLlOcM5J0=', '2026-11-17 16:09:57.917841', True, 'acceptance-admin', '', '', ...)
+ignored_wrapper_args = (False, {'connection': &lt;DatabaseWrapper vendor='sqlite' alias='default'&gt;, 'cursor': &lt;django.db.backends.utils.CursorWrapper object at 0x000001B0E778F590&gt;})
+
+    def _execute(self, sql, params, *ignored_wrapper_args):
+        # Raise a warning during app initialization (stored_app_configs is only
+        # ever set during testing).
+        if not apps.ready and not apps.stored_app_configs:
+            warnings.warn(self.APPS_NOT_READY_WARNING_MSG, category=RuntimeWarning)
+        self.db.validate_no_broken_transaction()
+        with self.db.wrap_database_errors:
+            if params is None:
+                # params default might be backend specific.
+                return self.cursor.execute(sql)
+            else:
+&gt;               return self.cursor.execute(sql, params)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\django\db\backends\utils.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;django.db.backends.sqlite3.base.SQLiteCursorWrapper object at 0x000001B0E764D590&gt;
+query = 'UPDATE "accounts_user" SET "password" = ?, "last_login" = ?, "is_superuser" = ?, "username" = ?, "first_name" = ?, "l... "is_staff" = ?, "is_active" = ?, "date_joined" = ?, "role" = ?, "created_by_id" = NULL WHERE "accounts_user"."id" = ?'
+params = ('pbkdf2_sha256$1000000$u1heKp55sY9phK6s02dDY5$JdNqPaxrVXL/qfAyuKvudH+vbBZFUEtCjxkLlOcM5J0=', '2026-11-17 16:09:57.917841', True, 'acceptance-admin', '', '', ...)
+
+    def execute(self, query, params=None):
+        if params is None:
+            return super().execute(query)
+        # Extract names if params is a mapping, i.e. "pyformat" style is used.
+        param_names = list(params) if isinstance(params, Mapping) else None
+        query = self.convert_query(query, param_names=param_names)
+&gt;       return super().execute(query, params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.IntegrityError: CHECK constraint failed: no_django_privileges
+
+.venv\Lib\site-packages\django\db\backends\sqlite3\base.py:360: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_security_acceptance.SecurityAcceptance testMethod=test_TST18_django_privilege_bypass_and_public_signup_denied&gt;
+
+    def test_TST18_django_privilege_bypass_and_public_signup_denied(self):
+&gt;       self.admin.is_superuser=True;self.admin.save()
+                                     ^^^^^^^^^^^^^^^^^
+
+qa\test_security_acceptance.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+accounts\models.py:18: in save
+    super().save(*args,**kwargs)
+.venv\Lib\site-packages\django\contrib\auth\base_user.py:65: in save
+    super().save(*args, **kwargs)
+.venv\Lib\site-packages\django\db\models\base.py:902: in save
+    self.save_base(
+.venv\Lib\site-packages\django\db\models\base.py:1008: in save_base
+    updated = self._save_table(
+.venv\Lib\site-packages\django\db\models\base.py:1138: in _save_table
+    updated = self._do_update(
+.venv\Lib\site-packages\django\db\models\base.py:1203: in _do_update
+    return filtered._update(values) &gt; 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\django\db\models\query.py:1288: in _update
+    return query.get_compiler(self.db).execute_sql(ROW_COUNT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\django\db\models\sql\compiler.py:2060: in execute_sql
+    row_count = super().execute_sql(result_type)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\django\db\models\sql\compiler.py:1623: in execute_sql
+    cursor.execute(sql, params)
+.venv\Lib\site-packages\django\db\backends\utils.py:79: in execute
+    return self._execute_with_wrappers(
+.venv\Lib\site-packages\django\db\backends\utils.py:92: in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\django\db\backends\utils.py:100: in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\django\db\utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+.venv\Lib\site-packages\django\db\backends\utils.py:105: in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;django.db.backends.sqlite3.base.SQLiteCursorWrapper object at 0x000001B0E764D590&gt;
+query = 'UPDATE "accounts_user" SET "password" = ?, "last_login" = ?, "is_superuser" = ?, "username" = ?, "first_name" = ?, "l... "is_staff" = ?, "is_active" = ?, "date_joined" = ?, "role" = ?, "created_by_id" = NULL WHERE "accounts_user"."id" = ?'
+params = ('pbkdf2_sha256$1000000$u1heKp55sY9phK6s02dDY5$JdNqPaxrVXL/qfAyuKvudH+vbBZFUEtCjxkLlOcM5J0=', '2026-11-17 16:09:57.917841', True, 'acceptance-admin', '', '', ...)
+
+    def execute(self, query, params=None):
+        if params is None:
+            return super().execute(query)
+        # Extract names if params is a mapping, i.e. "pyformat" style is used.
+        param_names = list(params) if isinstance(params, Mapping) else None
+        query = self.convert_query(query, param_names=param_names)
+&gt;       return super().execute(query, params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       django.db.utils.IntegrityError: CHECK constraint failed: no_django_privileges
+
+.venv\Lib\site-packages\django\db\backends\sqlite3\base.py:360: IntegrityError</failure></testcase><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST18_duplicate_email_cannot_create_second_admin" time="3.283" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST18_invite_audit_failure_rolls_back_account" time="3.850" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST18_lock_unlock_does_not_revive_stolen_session" time="2.695" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST18_owner_cannot_access_any_GIS_namespace" time="3.316" /><testcase classname="qa.test_security_acceptance.SecurityAcceptance" name="test_TST18_owner_reserved_identity_and_singleton" time="2.475" /></testsuite></testsuites>

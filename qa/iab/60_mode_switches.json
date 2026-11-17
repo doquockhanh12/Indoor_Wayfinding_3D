@@ -1,0 +1,842 @@
+[
+  {
+    "i": 1,
+    "expectedFloor": "FB",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 2,
+    "expectedFloor": "FB",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 14,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 3,
+    "expectedFloor": "FB",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 4,
+    "expectedFloor": "F1",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 5,
+    "expectedFloor": "F1",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 16,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 6,
+    "expectedFloor": "F1",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 7,
+    "expectedFloor": "F2",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 8,
+    "expectedFloor": "F2",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 20,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 9,
+    "expectedFloor": "F2",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 10,
+    "expectedFloor": "F3",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 11,
+    "expectedFloor": "F3",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 17,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 12,
+    "expectedFloor": "F3",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 13,
+    "expectedFloor": "F4",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F4",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 14,
+    "expectedFloor": "F4",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F4",
+    "labels": 12,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 15,
+    "expectedFloor": "F4",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F4",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 16,
+    "expectedFloor": "F5",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F5",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 17,
+    "expectedFloor": "F5",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F5",
+    "labels": 15,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 18,
+    "expectedFloor": "F5",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F5",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 19,
+    "expectedFloor": "F6",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F6",
+    "labels": 1,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 20,
+    "expectedFloor": "F6",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F6",
+    "labels": 14,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 21,
+    "expectedFloor": "F6",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F6",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 22,
+    "expectedFloor": "F7",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F7",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 23,
+    "expectedFloor": "F7",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F7",
+    "labels": 3,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 24,
+    "expectedFloor": "F7",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F7",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 25,
+    "expectedFloor": "FB",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 26,
+    "expectedFloor": "FB",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 14,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 27,
+    "expectedFloor": "FB",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 28,
+    "expectedFloor": "F1",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 29,
+    "expectedFloor": "F1",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 16,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 30,
+    "expectedFloor": "F1",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 31,
+    "expectedFloor": "F2",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 32,
+    "expectedFloor": "F2",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 20,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 33,
+    "expectedFloor": "F2",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 34,
+    "expectedFloor": "F3",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 35,
+    "expectedFloor": "F3",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 17,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 36,
+    "expectedFloor": "F3",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 37,
+    "expectedFloor": "F4",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F4",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 38,
+    "expectedFloor": "F4",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F4",
+    "labels": 12,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 39,
+    "expectedFloor": "F4",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F4",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 40,
+    "expectedFloor": "F5",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F5",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 41,
+    "expectedFloor": "F5",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F5",
+    "labels": 15,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 42,
+    "expectedFloor": "F5",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F5",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 43,
+    "expectedFloor": "F6",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F6",
+    "labels": 1,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 44,
+    "expectedFloor": "F6",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F6",
+    "labels": 14,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 45,
+    "expectedFloor": "F6",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F6",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 46,
+    "expectedFloor": "F7",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F7",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 47,
+    "expectedFloor": "F7",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F7",
+    "labels": 3,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 48,
+    "expectedFloor": "F7",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F7",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 49,
+    "expectedFloor": "FB",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 50,
+    "expectedFloor": "FB",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 14,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 51,
+    "expectedFloor": "FB",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng FB",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 52,
+    "expectedFloor": "F1",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 53,
+    "expectedFloor": "F1",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 16,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 54,
+    "expectedFloor": "F1",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F1",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 55,
+    "expectedFloor": "F2",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 56,
+    "expectedFloor": "F2",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 20,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 57,
+    "expectedFloor": "F2",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F2",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 58,
+    "expectedFloor": "F3",
+    "mode": "hallway",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 0,
+    "status": "WebGL · Hành lang · hướng tuyến · kéo để xoay"
+  },
+  {
+    "i": 59,
+    "expectedFloor": "F3",
+    "mode": "overview",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 17,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  },
+  {
+    "i": 60,
+    "expectedFloor": "F3",
+    "mode": "2d",
+    "canvases": [
+      {
+        "height": 981,
+        "width": 1410
+      }
+    ],
+    "floor": "Tầng F3",
+    "labels": 0,
+    "status": "WebGL · Tổng quan 3D · kéo để xoay"
+  }
+]
