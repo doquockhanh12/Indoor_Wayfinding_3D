@@ -16,6 +16,12 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install Python geometry helper for Three triangulation test
+        run: pip install shapely
       - run: npm ci
       - name: Check JS module syntax
         run: |
@@ -23,6 +29,8 @@ jobs:
             node --check "$f"
           done
       - name: Run frontend unit tests
+        env:
+          PYTHON: python3
         run: npm run test:frontend
 
   backend-qa:
