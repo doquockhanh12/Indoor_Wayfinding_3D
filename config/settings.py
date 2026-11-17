@@ -1,4 +1,4 @@
-import os, secrets
+import importlib.util, os, secrets
 from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 _env_file = BASE_DIR / '.env'
@@ -19,16 +19,28 @@ if not SECRET_KEY:
     SECRET_KEY = secret_file.read_text(encoding='utf-8').strip()
 DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver').split(',')
+if os.environ.get('VERCEL') == '1' or os.environ.get('VERCEL_URL'):
+    ALLOWED_HOSTS.append('.vercel.app')
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()]
+if os.environ.get('VERCEL') == '1' or os.environ.get('VERCEL_URL'):
+    CSRF_TRUSTED_ORIGINS.append('https://*.vercel.app')
 INSTALLED_APPS = ['django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','accounts','wayfinding']
-MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware']
+MIDDLEWARE = ['django.middleware.security.SecurityMiddleware',*(['whitenoise.middleware.WhiteNoiseMiddleware'] if importlib.util.find_spec('whitenoise') else []),'django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware']
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[BASE_DIR/'templates'],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request','django.contrib.auth.context_processors.auth']}}]
 WSGI_APPLICATION = 'config.wsgi.application'
-DATABASES = {'default':{'ENGINE':'django.db.backends.sqlite3','NAME':os.environ.get('WAYFINDING_DB', BASE_DIR/'db.sqlite3'),'OPTIONS':{'timeout':20}}}
+_db_url = os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL')
+if _db_url:
+    import dj_database_url
+    DATABASES = {'default': dj_database_url.parse(_db_url, conn_max_age=600, ssl_require=True)}
+else:
+    DATABASES = {'default':{'ENGINE':'django.db.backends.sqlite3','NAME':os.environ.get('WAYFINDING_DB', BASE_DIR/'db.sqlite3'),'OPTIONS':{'timeout':20}}}
 AUTH_USER_MODEL = 'accounts.User'
 AUTH_PASSWORD_VALIDATORS = [{'NAME':'django.contrib.auth.password_validation.MinimumLengthValidator','OPTIONS':{'min_length':10}},{'NAME':'django.contrib.auth.password_validation.CommonPasswordValidator'},{'NAME':'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'}]
 STATIC_URL='/static/'
 STATICFILES_DIRS=[BASE_DIR/'static']
+STATIC_ROOT=BASE_DIR/'staticfiles'
+WHITENOISE_USE_FINDERS=True
 DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
 USE_TZ=True
 SESSION_COOKIE_HTTPONLY=True
