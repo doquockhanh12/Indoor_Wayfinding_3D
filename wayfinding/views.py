@@ -55,13 +55,45 @@ def cp_revision(request,c): CheckpointRevision.objects.create(checkpoint=c,actor
 
 @guard('ADMIN')
 def buildings(request):
-    if request.method=='GET': return response({'buildings':list(Building.objects.filter(admins=request.user).values('id','name'))})
+    if request.method=='GET':
+        items=[]
+        for b in Building.objects.filter(admins=request.user).order_by('id'):
+            owner_id=b.owner_id or b.admins.order_by('id').values_list('id',flat=True).first()
+            items.append({'id':b.id,'name':b.name,'is_owner':owner_id==request.user.id})
+        return response({'buildings':items})
     if request.method!='POST': return error('Method not allowed',405)
     name=str(body(request).get('name','')).strip()
     if not name or len(name)>200: return error('Valid name required')
     with transaction.atomic():
-        b=Building.objects.create(name=name); b.admins.add(request.user); audit(request,b,'create_building',{'name':name})
-    return response({'id':b.id,'name':b.name},201)
+        b=Building.objects.create(name=name,owner=request.user); b.admins.add(request.user); audit(request,b,'create_building',{'name':name})
+    return response({'id':b.id,'name':b.name,'is_owner':True},201)
+
+@guard('ADMIN')
+@require_http_methods(['GET','POST','DELETE'])
+def building_admins(request,bid,uid=None):
+    from accounts.models import User
+    b=building(request,bid)
+    owner_id=b.owner_id or b.admins.order_by('id').values_list('id',flat=True).first()
+    if request.user.id!=owner_id:
+        return error('Chỉ Admin tạo tòa nhà mới có quyền quản lý Admin khác',403)
+    if request.method=='GET':
+        return response({'owner_id':owner_id,'admins':[{'id':u.id,'username':u.username,'email':u.email,'is_owner':u.id==owner_id} for u in b.admins.order_by('id')]})
+    if request.method=='POST':
+        ident=str(body(request).get('identifier','')).strip()
+        if not ident: return error('Nhập tên đăng nhập hoặc email của Admin')
+        target=User.objects.filter(role='ADMIN',is_active=True,username__iexact=ident).first() or User.objects.filter(role='ADMIN',is_active=True,email__iexact=ident).first()
+        if not target: return error('Không tìm thấy tài khoản Admin đang hoạt động phù hợp',404)
+        if b.admins.filter(pk=target.pk).exists(): return error('Admin này đã có quyền quản lý tòa nhà')
+        with transaction.atomic():
+            b.admins.add(target); audit(request,b,'building_add_admin',{'username':target.username})
+        return response({'id':target.id,'username':target.username,'email':target.email,'is_owner':False},201)
+    if uid is None: return error('Missing admin id')
+    if int(uid)==owner_id: return error('Không thể gỡ Admin tạo tòa nhà')
+    target=b.admins.filter(pk=uid).first()
+    if not target: return error('Admin not found in building',404)
+    with transaction.atomic():
+        b.admins.remove(target); audit(request,b,'building_remove_admin',{'username':target.username})
+    return response({'ok':True})
 @guard('ADMIN')
 def floors(request,bid):
     b=building(request,bid); fs=list(b.floors.all().order_by('code')); return response({**floor_summary([f.code for f in fs]),'floors':[info(f) for f in fs]})
@@ -97,9 +129,20 @@ def imports(request,bid):
         ImportJob.objects.create(building=b,actor=request.user,report={'results':results}); audit(request,b,'import',{'versions':[r['id'] for r in results]})
     return response({'results':results},201)
 @guard('ADMIN')
+@require_http_methods(['GET','DELETE'])
 def version(request,vid):
-    v=MapVersion.objects.filter(pk=vid,floor__building__admins=request.user).select_related('floor','source').first()
+    v=MapVersion.objects.filter(pk=vid,floor__building__admins=request.user).select_related('floor__building','source').first()
     if not v: return error('Not found',404)
+    if request.method=='DELETE':
+        if version_status(v.floor,v)!='draft': return error('Only draft versions can be deleted')
+        with transaction.atomic():
+            f=v.floor; b=f.building; src=v.source; code=f.code
+            v.delete()
+            if not MapVersion.objects.filter(source=src).exists(): src.delete()
+            if not f.versions.exists() and not f.checkpoints.filter(deleted=False).exists() and not FeatureLabelOverride.objects.filter(floor=f).exists():
+                f.delete()
+            audit(request,b,'version_delete',{'version':vid,'floor':code})
+        return response({'ok':True,'deleted':vid})
     old={str(x.get('id')):x for x in (v.floor.published.features if v.floor.published else [])}
     new={str(x.get('id')):x for x in v.features}
     changed=[k for k in old.keys() & new.keys() if old[k].get('geometry')!=new[k].get('geometry')]
@@ -110,40 +153,66 @@ def version(request,vid):
     diff={'added':sorted(new.keys()-old.keys()),'removed':sorted(old.keys()-new.keys()),'geometry_changed':sorted(changed),'label_conflicts':conflicts,'checkpoint_conflicts':checkpoint_conflicts}
     previous=v.floor.published
     return response({'id':v.id,'floor':v.floor.code,'status':version_status(v.floor,v),'features':decorated_features(v.floor,v),'previous':{'features':decorated_features(v.floor),'bounds':previous.bounds,'units':previous.units} if previous else None,'validation':v.validation,'bounds':v.bounds,'units':v.units,'source_hash':v.source.sha256,'mapping':v.mapping,'diff':diff})
+def _publish_version(request,v,decisions):
+    if v.validation.get('errors'): raise ValueError(f'Floor {v.floor.code} version {v.id} has validation errors')
+    f=Floor.objects.select_for_update().select_related('building').get(pk=v.floor_id)
+    if f.building.connector_mapping:
+        spatial={item.code:item.published.features for item in Floor.objects.filter(building=f.building,published__isnull=False).select_related('published')}
+        spatial[f.code]=v.features
+        try: connector_links(spatial,f.building.connector_mapping)
+        except ValueError as exc: raise ValueError('Connector mapping conflicts with this version: '+str(exc))
+    invalid=[]
+    ids={str(x.get('id',x.get('properties',{}).get('featureId',''))) for x in v.features}
+    old_features={str(x.get('id')):x for x in (f.published.features if f.published else [])}
+    new_features={str(x.get('id')):x for x in v.features}
+    conflicting_labels=[]
+    for label in FeatureLabelOverride.objects.filter(floor=f):
+        key=label.feature_id
+        if key in old_features and key in new_features and old_features[key]['properties'].get('name')!=new_features[key]['properties'].get('name'):
+            if decisions.get(key) not in ('keep','source'): return {'conflict':key}
+            conflicting_labels.append(label)
+    for label in conflicting_labels:
+        if decisions[label.feature_id]=='source': label.delete()
+    for cp in f.checkpoints.filter(deleted=False):
+        moved=bool(cp.feature_id and cp.feature_id in old_features and cp.feature_id in new_features and old_features[cp.feature_id].get('geometry') != new_features[cp.feature_id].get('geometry'))
+        if not validate_point(v.features,(cp.x,cp.y)) or (cp.feature_id and cp.feature_id not in ids) or moved:
+            cp.active=False; cp.revision+=1; cp.save(); cp_revision(request,cp); invalid.append(cp.id)
+    conflicts=list(FeatureLabelOverride.objects.filter(floor=f).exclude(feature_id__in=ids).values_list('feature_id',flat=True))
+    old=f.published_id; f.published=v; f.save(update_fields=['published']); audit(request,f.building,'publish',{'old':old,'new':v.id,'invalid_checkpoints':invalid,'label_conflicts':conflicts})
+    return {'version_id':v.id,'floor':f.code,'invalid_checkpoints':invalid,'label_conflicts':conflicts}
+
 @guard('ADMIN')
 @require_http_methods(['POST'])
 def publish(request,vid):
+    decisions=body(request).get('label_decisions',{})
+    if not isinstance(decisions,dict): return error('label_decisions must be an object')
     with transaction.atomic():
         v=MapVersion.objects.select_related('floor__building').filter(pk=vid,floor__building__admins=request.user).first()
         if not v: return error('Not found',404)
-        if v.validation.get('errors'): return error('Version has validation errors')
-        f=Floor.objects.select_for_update().select_related('building').get(pk=v.floor_id)
-        if f.building.connector_mapping:
-            spatial={item.code:item.published.features for item in Floor.objects.filter(building=f.building,published__isnull=False).select_related('published')}
-            spatial[f.code]=v.features
-            try: connector_links(spatial,f.building.connector_mapping)
-            except ValueError as exc: return error('Connector mapping conflicts with this version: '+str(exc))
-        invalid=[]
-        ids={str(x.get('id',x.get('properties',{}).get('featureId',''))) for x in v.features}
-        old_features={str(x.get('id')):x for x in (f.published.features if f.published else [])}
-        new_features={str(x.get('id')):x for x in v.features}
-        decisions=body(request).get('label_decisions',{})
-        if not isinstance(decisions,dict): return error('label_decisions must be an object')
-        conflicting_labels=[]
-        for label in FeatureLabelOverride.objects.filter(floor=f):
-            key=label.feature_id
-            if key in old_features and key in new_features and old_features[key]['properties'].get('name')!=new_features[key]['properties'].get('name'):
-                if decisions.get(key) not in ('keep','source'): return response({'error':'Resolve label conflicts before publish','label_conflicts':[key]},409)
-                conflicting_labels.append(label)
-        for label in conflicting_labels:
-            if decisions[label.feature_id]=='source': label.delete()
-        for cp in f.checkpoints.filter(deleted=False):
-            moved=bool(cp.feature_id and cp.feature_id in old_features and cp.feature_id in new_features and old_features[cp.feature_id].get('geometry') != new_features[cp.feature_id].get('geometry'))
-            if not validate_point(v.features,(cp.x,cp.y)) or (cp.feature_id and cp.feature_id not in ids) or moved:
-                cp.active=False; cp.revision+=1; cp.save(); cp_revision(request,cp); invalid.append(cp.id)
-        conflicts=list(FeatureLabelOverride.objects.filter(floor=f).exclude(feature_id__in=ids).values_list('feature_id',flat=True))
-        old=f.published_id; f.published=v; f.save(update_fields=['published']); audit(request,f.building,'publish',{'old':old,'new':v.id,'invalid_checkpoints':invalid,'label_conflicts':conflicts})
-    return response({'ok':True,'invalid_checkpoints':invalid,'label_conflicts':conflicts})
+        res=_publish_version(request,v,decisions)
+        if 'conflict' in res: return response({'error':'Resolve label conflicts before publish','label_conflicts':[res['conflict']]},409)
+    return response({'ok':True,'invalid_checkpoints':res['invalid_checkpoints'],'label_conflicts':res['label_conflicts']})
+
+@guard('ADMIN')
+@require_http_methods(['POST'])
+def publish_batch(request,bid):
+    b=building(request,bid); d=body(request)
+    vids=d.get('version_ids')
+    if not isinstance(vids,list) or not vids: return error('Select at least one version to publish')
+    decisions=d.get('label_decisions',{})
+    if not isinstance(decisions,dict): return error('label_decisions must be an object')
+    results=[]
+    with transaction.atomic():
+        versions={v.id:v for v in MapVersion.objects.select_related('floor__building').filter(pk__in=vids,floor__building=b)}
+        for vid in vids:
+            v=versions.get(vid)
+            if not v: raise ValueError(f'Version {vid} not found in building')
+            res=_publish_version(request,v,decisions)
+            if 'conflict' in res:
+                transaction.set_rollback(True)
+                return response({'error':f'Resolve label conflicts on {v.floor.code} before publish','label_conflicts':[res['conflict']]},409)
+            results.append(res)
+    return response({'ok':True,'published':[r['floor'] for r in results],'results':results})
 @guard('ADMIN')
 def connectors(request,bid):
     b=building(request,bid)
@@ -156,6 +225,74 @@ def connectors(request,bid):
     with transaction.atomic():
         old=b.connector_mapping; b.connector_mapping=links; b.save(update_fields=['connector_mapping']); audit(request,b,'connector_mapping',{'old':old,'new':links})
     return response({'connectors':links})
+
+@guard('ADMIN')
+@require_http_methods(['GET'])
+def suggest_connectors(request,bid):
+    b=building(request,bid)
+    fs=list(Floor.objects.filter(building=b,published__isnull=False).select_related('published'))
+    if len(fs)<2: return error('Need at least 2 published floors to suggest connectors')
+    rank=lambda code: -1 if code=='FB' else int(code[1:])*(-1 if code.startswith('B') else 1)
+    fs.sort(key=lambda f: rank(f.code))
+    floors_map={f.code:f.published.features for f in fs}
+    existing={(l.get('connector_id'),l.get('from',{}).get('floor'),l.get('to',{}).get('floor')) for l in (b.connector_mapping or [])}
+    suggestions=[]
+    for f1,f2 in zip(fs,fs[1:]):
+        c1={f['properties']['id']:f['properties'] for f in f1.published.features if f['properties'].get('role')=='connector'}
+        c2={f['properties']['id']:f['properties'] for f in f2.published.features if f['properties'].get('role')=='connector'}
+        for fid in sorted(set(c1)&set(c2)):
+            p1,p2=c1[fid],c2[fid]
+            cid,ctype=p1.get('connector_id'),p1.get('connector_type')
+            if not cid or cid!=p2.get('connector_id') or ctype!=p2.get('connector_type'): continue
+            if (cid,f1.code,f2.code) in existing or (cid,f2.code,f1.code) in existing: continue
+            try:
+                pt1=target_access_point(f1.published.features,fid)
+                pt2=target_access_point(f2.published.features,fid)
+                item={'connector_id':cid,'type':ctype,'direction':'both','cost':15,'verified':False,'evidence':f'Auto-suggested {f1.code}/{f2.code} {cid}','from':{'floor':f1.code,'feature_id':fid,'point':pt1},'to':{'floor':f2.code,'feature_id':fid,'point':pt2}}
+                connector_links({f1.code:floors_map[f1.code],f2.code:floors_map[f2.code]},[item])
+                suggestions.append(item)
+            except ValueError:
+                continue
+    return response({'suggested':suggestions,'existing':b.connector_mapping or []})
+
+@guard('ADMIN')
+@require_http_methods(['GET'])
+def connector_catalog(request,bid):
+    b=building(request,bid)
+    fs=list(Floor.objects.filter(building=b,published__isnull=False).select_related('published'))
+    rank=lambda code: -1 if code=='FB' else int(code[1:])*(-1 if code.startswith('B') else 1)
+    fs.sort(key=lambda f: rank(f.code))
+    floors_map={f.code:f.published.features for f in fs}
+    floor_codes=[f.code for f in fs]
+    pairs=[]
+    for f1,f2 in zip(fs,fs[1:]):
+        c1={f['properties']['id']:f['properties'] for f in f1.published.features if f['properties'].get('role')=='connector'}
+        c2={f['properties']['id']:f['properties'] for f in f2.published.features if f['properties'].get('role')=='connector'}
+        items=[]
+        for fid in sorted(set(c1)&set(c2)):
+            p1,p2=c1[fid],c2[fid]
+            cid,ctype=p1.get('connector_id'),p1.get('connector_type')
+            if not cid or cid!=p2.get('connector_id') or ctype!=p2.get('connector_type') or ctype=='elevator': continue
+            try:
+                pt1=target_access_point(f1.published.features,fid)
+                pt2=target_access_point(f2.published.features,fid)
+                test_item={'connector_id':cid,'type':ctype,'direction':'both','cost':2 if ctype=='escalator' else 5,'evidence':f'{f1.code}/{f2.code} {cid}','from':{'floor':f1.code,'feature_id':fid,'point':pt1},'to':{'floor':f2.code,'feature_id':fid,'point':pt2}}
+                connector_links({f1.code:floors_map[f1.code],f2.code:floors_map[f2.code]},[test_item])
+                items.append({'connector_id':cid,'name':p1.get('name') or cid,'type':ctype,'from':{'floor':f1.code,'feature_id':fid,'point':pt1},'to':{'floor':f2.code,'feature_id':fid,'point':pt2}})
+            except ValueError:
+                continue
+        pairs.append({'from_floor':f1.code,'to_floor':f2.code,'connectors':items})
+    elevators_map={}
+    for f in fs:
+        for feat in f.published.features:
+            p=feat['properties']
+            if p.get('role')=='connector' and p.get('connector_type')=='elevator' and p.get('connector_id'):
+                cid=p['connector_id']
+                try: pt=target_access_point(f.published.features,p['id'])
+                except ValueError: continue
+                entry=elevators_map.setdefault(cid,{'connector_id':cid,'name':p.get('name') or cid,'stops':[]})
+                entry['stops'].append({'floor':f.code,'feature_id':p['id'],'point':pt})
+    return response({'floors':floor_codes,'pairs':pairs,'elevators':list(elevators_map.values()),'existing':b.connector_mapping or []})
 @guard('ADMIN')
 def features(request,bid):
     f=floor(building(request,bid),request.GET.get('floor','')); return response({'features':decorated_features(f)})
@@ -209,6 +346,54 @@ def checkpoints(request,bid):
     except (KeyError,TypeError,ValueError): return error('Invalid checkpoint or location')
     with transaction.atomic(): c.save(); cp_revision(request,c); audit(request,b,'checkpoint_create',serialize_cp(c))
     return response(serialize_cp(c),201)
+
+@guard('ADMIN')
+@require_http_methods(['POST'])
+def import_checkpoints(request,bid):
+    b=building(request,bid); d=body(request)
+    payload=d.get('data')
+    activate_default=bool(d.get('activate_all',False))
+    if not isinstance(payload,dict) or not payload: return error('Expected JSON object keyed by floor code, e.g. {"F1": [...]}')
+    published={f.code:f for f in Floor.objects.filter(building=b,published__isnull=False).select_related('published')}
+    created,skipped=[],[]
+    with transaction.atomic():
+        for code,items in payload.items():
+            if not isinstance(items,list):
+                skipped.append({'floor':str(code),'name':'','reason':'Floor value must be an array'}); continue
+            f=published.get(code)
+            if not f:
+                skipped.append({'floor':str(code),'name':'','reason':'Floor is not published'}); continue
+            ids={str(x.get('id',x.get('properties',{}).get('featureId',''))) for x in f.published.features}
+            existing_names=set(Checkpoint.objects.filter(floor=f,deleted=False).values_list('name',flat=True))
+            for idx,item in enumerate(items):
+                if not isinstance(item,dict):
+                    skipped.append({'floor':code,'name':f'#{idx+1}','reason':'Item must be an object'}); continue
+                name=str(item.get('name','')).strip()
+                if not name or len(name)>200:
+                    skipped.append({'floor':code,'name':f'#{idx+1}','reason':'Missing or invalid name (1-200 chars)'}); continue
+                pt=item.get('point')
+                if isinstance(pt,list) and len(pt)==2:
+                    raw_x,raw_y=pt[0],pt[1]
+                elif 'x' in item and 'y' in item:
+                    raw_x,raw_y=item['x'],item['y']
+                else:
+                    skipped.append({'floor':code,'name':name,'reason':'Missing point [x, y]'}); continue
+                try:
+                    x,y=float(raw_x),float(raw_y)
+                except (TypeError,ValueError):
+                    skipped.append({'floor':code,'name':name,'reason':'Coordinates must be finite numbers'}); continue
+                if not (math.isfinite(x) and math.isfinite(y)) or not validate_point(f.published.features,(x,y)):
+                    skipped.append({'floor':code,'name':name,'reason':'Point is outside walkable area'}); continue
+                fid=str(item.get('feature_id') or '').strip()
+                if fid and fid not in ids:
+                    fid=''
+                if name in existing_names:
+                    skipped.append({'floor':code,'name':name,'reason':'Duplicate checkpoint name on floor'}); continue
+                active=bool(item['active']) if 'active' in item else activate_default
+                cp=Checkpoint.objects.create(floor=f,name=name,x=x,y=y,feature_id=fid,active=active,verified=False)
+                cp_revision(request,cp); existing_names.add(name); created.append(serialize_cp(cp))
+        audit(request,b,'checkpoint_import',{'created':len(created),'skipped':len(skipped)})
+    return response({'created':created,'skipped':skipped,'total_created':len(created),'total_skipped':len(skipped)},201)
 @guard('ADMIN')
 def checkpoint(request,cid):
     c=Checkpoint.objects.select_related('floor__building','floor__published').filter(pk=cid,floor__building__admins=request.user,deleted=False).first()

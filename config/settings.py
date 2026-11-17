@@ -1,6 +1,13 @@
 import os, secrets
 from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
+_env_file = BASE_DIR / '.env'
+if _env_file.exists():
+    for _line in _env_file.read_text(encoding='utf-8').splitlines():
+        _line = _line.strip()
+        if _line and not _line.startswith('#') and '=' in _line:
+            _k, _v = _line.split('=', 1)
+            os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 if not SECRET_KEY:
     if os.environ.get('DJANGO_DEBUG', '1') != '1': raise RuntimeError('Set DJANGO_SECRET_KEY in production')
@@ -29,7 +36,13 @@ SESSION_COOKIE_SAMESITE='Lax'
 SESSION_COOKIE_AGE=3600
 SESSION_SAVE_EVERY_REQUEST=True
 CSRF_COOKIE_SAMESITE='Lax'
-EMAIL_BACKEND=os.environ.get('EMAIL_BACKEND','django.core.mail.backends.locmem.EmailBackend')
+EMAIL_HOST=os.environ.get('EMAIL_HOST','smtp.gmail.com')
+EMAIL_PORT=int(os.environ.get('EMAIL_PORT','587'))
+EMAIL_USE_TLS=os.environ.get('EMAIL_USE_TLS','1')=='1'
+EMAIL_HOST_USER=os.environ.get('EMAIL_HOST_USER','')
+EMAIL_HOST_PASSWORD=os.environ.get('EMAIL_HOST_PASSWORD','')
+DEFAULT_FROM_EMAIL=os.environ.get('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER or 'noreply@indoor-wayfinding.local')
+EMAIL_BACKEND=os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend' if (EMAIL_HOST_USER and EMAIL_HOST_PASSWORD) else 'django.core.mail.backends.locmem.EmailBackend')
 PASSWORD_RESET_TIMEOUT=3600
 DATA_UPLOAD_MAX_MEMORY_SIZE=50*1024*1024
 FILE_UPLOAD_MAX_MEMORY_SIZE=50*1024*1024

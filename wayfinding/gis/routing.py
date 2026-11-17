@@ -7,6 +7,7 @@ import json
 from shapely import constrained_delaunay_triangles, from_wkb
 from shapely.geometry import Point, LineString, shape
 from shapely.ops import unary_union, nearest_points
+from shapely.prepared import prep
 
 
 def walkable_geometry(features):
@@ -99,6 +100,53 @@ def shortest_path(graph, start, goal, dijkstra=False):
     raise ValueError('No walkable route joins these points; disconnected topology or blocked access.')
 
 
+def theta_star(graph, start, goal, walkable):
+    """Any-angle A* over the triangle/portal mesh using prepared line-of-sight checks."""
+    nodes, edges = graph['nodes'], graph['edges']
+    prepared = prep(walkable)
+    los_cache = {}
+
+    def has_los(u, v):
+        key = (u, v) if u < v else (v, u)
+        cached = los_cache.get(key)
+        if cached is None:
+            cached = prepared.covers(LineString([nodes[u], nodes[v]]))
+            los_cache[key] = cached
+        return cached
+
+    pending = [(0.0, 0.0, start)]
+    costs, previous = {start: 0.0}, {start: start}
+    closed = set()
+    while pending:
+        _, cost, current = heapq.heappop(pending)
+        if current in closed:
+            continue
+        closed.add(current)
+        if current == goal:
+            result = [goal]
+            while result[-1] != start:
+                result.append(previous[result[-1]])
+            return list(reversed(result)), cost
+        parent = previous[current]
+        for other, weight in edges[current]:
+            if weight < 0 or not math.isfinite(weight):
+                raise ValueError('Graph has an invalid edge cost.')
+            if other in closed:
+                continue
+            if parent != current and has_los(parent, other):
+                candidate = costs[parent] + math.dist(nodes[parent], nodes[other])
+                next_parent = parent
+            else:
+                candidate = cost + weight
+                next_parent = current
+            if candidate + 1e-10 < costs.get(other, math.inf):
+                costs[other] = candidate
+                previous[other] = next_parent
+                heuristic = math.dist(nodes[other], nodes[goal])
+                heapq.heappush(pending, (candidate + heuristic, candidate, other))
+    raise ValueError('No walkable route joins these points; disconnected topology or blocked access.')
+
+
 def _attach(graph, point):
     index = len(graph['nodes'])
     graph['nodes'].append(list(point))
@@ -131,7 +179,7 @@ def _route_geometry(wkb,start,end):
     base = _graph(wkb)
     graph = {'nodes': [p[:] for p in base['nodes']], 'edges': [e[:] for e in base['edges']], 'cells': base['cells']}
     a, b = _attach(graph, start), _attach(graph, end)
-    path, _ = shortest_path(graph, a, b)
+    path, _ = theta_star(graph, a, b, walkable)
     points = [graph['nodes'][i] for i in path]
     result, current = [points[0]], 0
     while current < len(points)-1:

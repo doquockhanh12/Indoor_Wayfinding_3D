@@ -12,6 +12,7 @@ from django.db import transaction
 from django.contrib.sessions.models import Session
 from django.views.decorators.http import require_http_methods
 from .models import User, AdminAccountAudit, ResetGrant
+from .emails import send_account_email
 
 def response(data=None,status=200): return JsonResponse(data or {},status=status)
 def error(message,status=400): return response({'error':str(message)},status)
@@ -56,7 +57,11 @@ def signin(request):
     if limited(request,'login'): return error('Too many attempts',429)
     try: d=body(request)
     except ValueError as e: return error(e)
-    u=authenticate(request,username=d.get('username',''),password=d.get('password',''))
+    ident=str(d.get('username','')).strip()
+    if '@' in ident:
+        matched=User.objects.filter(email__iexact=ident,role='ADMIN').values_list('username',flat=True).first()
+        ident=matched or ident
+    u=authenticate(request,username=ident,password=d.get('password',''))
     if not u or u.is_superuser or u.is_staff: return error('Invalid credentials',403)
     login(request,u); return session(request)
 @require_http_methods(['POST'])
@@ -81,9 +86,7 @@ def forgot(request):
     except ValueError as e: return error(e)
     u=User.objects.filter(email__iexact=d.get('email',d.get('username','')),role='ADMIN',is_active=True).exclude(email='').first()
     if u and u.email:
-        from django.core.mail import send_mail
-        url=request.build_absolute_uri(issue(u))
-        send_mail('Password reset',url,None,[u.email],fail_silently=True)
+        send_account_email(request,u,'forgot',issue(u))
     return response({'ok':True})
 @require_http_methods(['POST'])
 def reset(request):
@@ -113,16 +116,22 @@ def admins(request,pk=None,action=None):
         if User.objects.filter(username__iexact=name).exists(): return error('Username already exists')
         u=User(username=name,email=email,role='ADMIN',created_by=request.user); u.set_unusable_password(); u.save()
         link=issue(u); AdminAccountAudit.objects.create(actor=request.user,subject=name,action='invite')
-        return response({'id':u.id,'invite_url':link},201)
+        sent=send_account_email(request,u,'invite',link)
+        return response({'id':u.id,'invite_url':link,'email_sent':sent},201)
     u=User.objects.filter(pk=pk,role='ADMIN').first()
     if not u: return error('Not found',404)
     if action=='reset' and request.method=='POST':
         if not u.is_active: return error('Account inactive')
-        link=issue(u); AdminAccountAudit.objects.create(actor=request.user,subject=u.username,action='reset'); return response({'invite_url':link})
+        link=issue(u); AdminAccountAudit.objects.create(actor=request.user,subject=u.username,action='reset')
+        sent=send_account_email(request,u,'owner_reset',link)
+        return response({'invite_url':link,'email_sent':sent})
     if request.method=='DELETE':
         d=body(request)
         if u.is_active and User.objects.filter(role='ADMIN',is_active=True).count()==1 and d.get('confirm_last_admin') is not True: return error('Confirm revocation of last active admin')
         revoke_sessions(u)
+        if d.get('permanent') is True:
+            uname=u.username; u.delete()
+            AdminAccountAudit.objects.create(actor=request.user,subject=uname,action='delete'); return response({'ok':True,'deleted':True})
         u.is_active=False; u.set_unusable_password(); u.save(); ResetGrant.objects.filter(user=u,used_at__isnull=True).update(used_at=timezone.now())
         AdminAccountAudit.objects.create(actor=request.user,subject=u.username,action='revoke'); return response({'ok':True})
     if request.method=='PATCH':

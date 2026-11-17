@@ -2,6 +2,7 @@ from django.db import models
 from django.conf import settings
 class Building(models.Model):
     name=models.CharField(max_length=200)
+    owner=models.ForeignKey(settings.AUTH_USER_MODEL,null=True,blank=True,on_delete=models.SET_NULL,related_name='owned_buildings')
     connector_mapping=models.JSONField(default=list)
     admins=models.ManyToManyField(settings.AUTH_USER_MODEL,related_name='buildings')
     created_at=models.DateTimeField(auto_now_add=True)
