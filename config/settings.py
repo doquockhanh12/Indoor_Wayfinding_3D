@@ -30,10 +30,22 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[BASE_DIR/'templates'],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request','django.contrib.auth.context_processors.auth']}}]
 WSGI_APPLICATION = 'config.wsgi.application'
 _is_testing = 'pytest' in sys.modules or 'test' in sys.argv or bool(os.environ.get('PYTEST_CURRENT_TEST'))
+_is_vercel = os.environ.get('VERCEL') == '1' or bool(os.environ.get('VERCEL_URL'))
 _db_url = None if (_is_testing and os.environ.get('USE_POSTGRES_IN_TESTS') != '1') else (os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL'))
 if _db_url:
     import dj_database_url
-    DATABASES = {'default': dj_database_url.parse(_db_url, conn_max_age=600, ssl_require=True)}
+    from urllib.parse import urlsplit, urlunsplit
+    _parsed_db = urlsplit(_db_url)
+    # Use Supabase Supavisor Transaction Pooler (port 6543) in serverless production to avoid session-mode 15-client exhaustion.
+    if _is_vercel and _parsed_db.hostname and _parsed_db.hostname.endswith('.pooler.supabase.com') and _parsed_db.port == 5432:
+        _userinfo = _parsed_db.netloc.rpartition('@')[0]
+        _new_netloc = f'{_userinfo + "@" if _userinfo else ""}{_parsed_db.hostname}:6543'
+        _db_url = urlunsplit((_parsed_db.scheme, _new_netloc, _parsed_db.path, _parsed_db.query, _parsed_db.fragment))
+    _use_tx_pooler = _is_vercel or urlsplit(_db_url).port == 6543
+    DATABASES = {'default': dj_database_url.parse(_db_url, conn_max_age=0 if _is_vercel else 600, ssl_require=True)}
+    if _use_tx_pooler:
+        DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
+        DATABASES['default'].setdefault('OPTIONS', {})['prepare_threshold'] = None
 else:
     DATABASES = {'default':{'ENGINE':'django.db.backends.sqlite3','NAME':os.environ.get('WAYFINDING_DB', BASE_DIR/'db.sqlite3'),'OPTIONS':{'timeout':20}}}
 AUTH_USER_MODEL = 'accounts.User'
@@ -42,12 +54,16 @@ STATIC_URL='/static/'
 STATICFILES_DIRS=[BASE_DIR/'static']
 STATIC_ROOT=BASE_DIR/'staticfiles'
 WHITENOISE_USE_FINDERS=True
+def _whitenoise_headers(headers, path, url):
+    if '/vendor/' in url:
+        headers['Cache-Control'] = 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800'
+WHITENOISE_ADD_HEADERS_FUNCTION=_whitenoise_headers
 DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
 USE_TZ=True
 SESSION_COOKIE_HTTPONLY=True
 SESSION_COOKIE_SAMESITE='Lax'
-SESSION_COOKIE_AGE=3600
-SESSION_SAVE_EVERY_REQUEST=True
+SESSION_COOKIE_AGE=14400
+SESSION_SAVE_EVERY_REQUEST=False
 CSRF_COOKIE_SAMESITE='Lax'
 EMAIL_HOST=os.environ.get('EMAIL_HOST','smtp.gmail.com')
 EMAIL_PORT=int(os.environ.get('EMAIL_PORT','587'))
