@@ -2,6 +2,7 @@ import copy, hashlib, json, math, tempfile, unicodedata
 from pathlib import Path
 from functools import wraps
 from django.db import transaction
+from django.db.models import Prefetch
 from django.http import HttpResponse
 from django.views.decorators.http import require_http_methods
 from accounts.views import guard, body, response, error
@@ -23,18 +24,21 @@ def building(request,bid):
     return b
 
 def floor(b,code):
-    f=Floor.objects.filter(building=b,code=code).select_related('published').first()
+    f=Floor.objects.filter(building=b,code=code).select_related('published').defer('published__graph').first()
     if not f: raise ValueError('Floor not found')
     return f
 
-def version_status(f,v):
+def version_status(f,v,archived_ids=None):
     if f.published_id==v.id: return 'published'
+    if archived_ids is not None:
+        return 'archived' if v.id in archived_ids else 'draft'
     history=AuditLog.objects.filter(building=f.building,action='publish')
     if history.filter(details__new=v.id).exists() or history.filter(details__old=v.id).exists(): return 'archived'
     return 'draft'
 
-def info(f):
-    return {'code':f.code,'floor':f.code,'published':f.published_id,'status':'Published' if f.published_id else 'Draft','versions':[{'id':v.id,'status':version_status(f,v),'filename':v.source.filename,'created_at':v.created_at.isoformat(),'validation':v.validation,'source_hash':v.source.sha256} for v in f.versions.select_related('source').order_by('-id')]}
+def info(f,archived_ids=None,prefetched_versions=None):
+    vs=prefetched_versions if prefetched_versions is not None else list(f.versions.select_related('source').defer('features','graph').order_by('-id'))
+    return {'code':f.code,'floor':f.code,'published':f.published_id,'status':'Published' if f.published_id else 'Draft','versions':[{'id':v.id,'status':version_status(f,v,archived_ids),'filename':v.source.filename,'created_at':v.created_at.isoformat(),'validation':v.validation,'source_hash':v.source.sha256} for v in vs]}
 
 def serialize_cp(c):
     return {'id':c.id,'building_id':c.floor.building_id,'floor':c.floor.code,'name':c.name,'x':c.x,'y':c.y,'feature_id':c.feature_id,'active':c.active,'verified':c.verified,'revision':c.revision}
@@ -96,7 +100,10 @@ def building_admins(request,bid,uid=None):
     return response({'ok':True})
 @guard('ADMIN')
 def floors(request,bid):
-    b=building(request,bid); fs=list(b.floors.all().order_by('code')); return response({**floor_summary([f.code for f in fs]),'floors':[info(f) for f in fs]})
+    b=building(request,bid)
+    archived_ids={vid for d in AuditLog.objects.filter(building=b,action='publish').values_list('details',flat=True) for vid in (d.get('old'),d.get('new')) if vid}
+    fs=list(b.floors.prefetch_related(Prefetch('versions',queryset=MapVersion.objects.select_related('source').defer('features','graph').order_by('-id'))).order_by('code'))
+    return response({**floor_summary([f.code for f in fs]),'floors':[info(f,archived_ids,list(f.versions.all())) for f in fs]})
 @guard('ADMIN')
 @require_http_methods(['POST'])
 def imports(request,bid):
@@ -259,39 +266,39 @@ def suggest_connectors(request,bid):
 @require_http_methods(['GET'])
 def connector_catalog(request,bid):
     b=building(request,bid)
-    fs=list(Floor.objects.filter(building=b,published__isnull=False).select_related('published'))
+    fs=list(Floor.objects.filter(building=b,published__isnull=False).select_related('published').defer('published__graph'))
     rank=lambda code: -1 if code=='FB' else int(code[1:])*(-1 if code.startswith('B') else 1)
     fs.sort(key=lambda f: rank(f.code))
-    floors_map={f.code:f.published.features for f in fs}
     floor_codes=[f.code for f in fs]
+    access_pts={}
+    connectors_by_floor={}
+    elevators_map={}
+    for f in fs:
+        feats=f.published.features
+        cmap={}
+        for feat in feats:
+            p=feat['properties']
+            if p.get('role')!='connector' or not p.get('connector_id'): continue
+            fid=p['id']
+            try: pt=target_access_point(feats,fid)
+            except ValueError: continue
+            access_pts[(f.code,fid)]=pt
+            cmap[fid]=p
+            if p.get('connector_type')=='elevator':
+                cid=p['connector_id']
+                entry=elevators_map.setdefault(cid,{'connector_id':cid,'name':p.get('name') or cid,'stops':[]})
+                entry['stops'].append({'floor':f.code,'feature_id':fid,'point':pt})
+        connectors_by_floor[f.code]=cmap
     pairs=[]
     for f1,f2 in zip(fs,fs[1:]):
-        c1={f['properties']['id']:f['properties'] for f in f1.published.features if f['properties'].get('role')=='connector'}
-        c2={f['properties']['id']:f['properties'] for f in f2.published.features if f['properties'].get('role')=='connector'}
+        c1,c2=connectors_by_floor[f1.code],connectors_by_floor[f2.code]
         items=[]
         for fid in sorted(set(c1)&set(c2)):
             p1,p2=c1[fid],c2[fid]
             cid,ctype=p1.get('connector_id'),p1.get('connector_type')
             if not cid or cid!=p2.get('connector_id') or ctype!=p2.get('connector_type') or ctype=='elevator': continue
-            try:
-                pt1=target_access_point(f1.published.features,fid)
-                pt2=target_access_point(f2.published.features,fid)
-                test_item={'connector_id':cid,'type':ctype,'direction':'both','cost':2 if ctype=='escalator' else 5,'evidence':f'{f1.code}/{f2.code} {cid}','from':{'floor':f1.code,'feature_id':fid,'point':pt1},'to':{'floor':f2.code,'feature_id':fid,'point':pt2}}
-                connector_links({f1.code:floors_map[f1.code],f2.code:floors_map[f2.code]},[test_item])
-                items.append({'connector_id':cid,'name':p1.get('name') or cid,'type':ctype,'from':{'floor':f1.code,'feature_id':fid,'point':pt1},'to':{'floor':f2.code,'feature_id':fid,'point':pt2}})
-            except ValueError:
-                continue
+            items.append({'connector_id':cid,'name':p1.get('name') or cid,'type':ctype,'from':{'floor':f1.code,'feature_id':fid,'point':access_pts[(f1.code,fid)]},'to':{'floor':f2.code,'feature_id':fid,'point':access_pts[(f2.code,fid)]}})
         pairs.append({'from_floor':f1.code,'to_floor':f2.code,'connectors':items})
-    elevators_map={}
-    for f in fs:
-        for feat in f.published.features:
-            p=feat['properties']
-            if p.get('role')=='connector' and p.get('connector_type')=='elevator' and p.get('connector_id'):
-                cid=p['connector_id']
-                try: pt=target_access_point(f.published.features,p['id'])
-                except ValueError: continue
-                entry=elevators_map.setdefault(cid,{'connector_id':cid,'name':p.get('name') or cid,'stops':[]})
-                entry['stops'].append({'floor':f.code,'feature_id':p['id'],'point':pt})
     return response({'floors':floor_codes,'pairs':pairs,'elevators':list(elevators_map.values()),'existing':b.connector_mapping or []})
 @guard('ADMIN')
 def features(request,bid):

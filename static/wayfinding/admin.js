@@ -3,7 +3,8 @@ import {MapView} from './map.js';
 import {setupAccountActions} from './auth.js';
 
 let building=null,buildingsList=[],features=[],checkpoints=[],preview=null,versions=[],cpMapData=null,selectedDrafts=new Set(),currentQrCp=null,connectorCatalog=null;
-let lastSummaryCount=0,lastPublishedCount=0,lastConnectorCount=0;
+let lastSummaryCount=0,lastPublishedCount=0,lastConnectorCount=0,activeTab='maps',loadedCpFloor=null,loadedLabelFloor=null;
+const floorFeaturesCache=new Map();
 const base=()=>`/api/admin/buildings/${building}`;
 const previewMap=new MapView($('preview-map'));
 const cpMap=new MapView($('checkpoint-map'),{onPick:point=>{$('cp-x').value=point[0].toFixed(5);$('cp-y').value=point[1].toFixed(5);cpMap.setRoute([],point);}});
@@ -11,6 +12,7 @@ cpMap.setMode('2d');
 
 const TAB_TITLES={maps:'Bản đồ tầng & Kết nối',labels:'Tên gian hàng / POI',checkpoints:'Checkpoint & QR'};
 function switchTab(tabName){
+  activeTab=tabName;
   document.querySelectorAll('[data-tab]').forEach(b=>{
     const on=b.dataset.tab===tabName;
     b.classList.toggle('selected',on);
@@ -18,6 +20,8 @@ function switchTab(tabName){
   });
   for(const tab of ['maps','labels','checkpoints'])$(`panel-${tab}`).hidden=tab!==tabName;
   if($('breadcrumb-tab'))$('breadcrumb-tab').textContent=TAB_TITLES[tabName]||tabName;
+  if(tabName==='labels'&&building)action(loadLabels)();
+  if(tabName==='checkpoints'&&building)action(loadCheckpoints)();
   cpMap.draw();previewMap.draw();
 }
 
@@ -29,6 +33,14 @@ function updateDashboardKpis(){
     $('kpi-checkpoints').textContent=`${activeCp}/${checkpoints.length}`;
   }
   if($('kpi-connectors'))$('kpi-connectors').textContent=String(lastConnectorCount);
+}
+
+async function getFloorFeatures(floor,force=false){
+  if(!floor)return null;
+  if(!force&&floorFeaturesCache.has(floor))return floorFeaturesCache.get(floor);
+  const data=await api(`${base()}/features?floor=${encodeURIComponent(floor)}`);
+  floorFeaturesCache.set(floor,data);
+  return data;
 }
 
 function report(el,data){el.textContent=typeof data==='string'?data:JSON.stringify(data,null,2);}
@@ -54,7 +66,9 @@ async function loadBuildings(){
 }
 
 async function loadBuilding(){
-  const result=await api(`${base()}/floors`);
+  floorFeaturesCache.clear();loadedCpFloor=null;loadedLabelFloor=null;
+  const [result,cpRes]=await Promise.all([api(`${base()}/floors`),api(`${base()}/checkpoints`)]);
+  checkpoints=array(cpRes,'checkpoints');
   const floors=sortFloors(array(result,'floors'));
   for(const id of ['label-floor','cp-floor'])fillSelect($(id),floors,f=>`${floorCode(f)}${f.status?' · '+f.status:''}`,floorCode);
   const summary=result.summary||result;
@@ -105,7 +119,9 @@ async function loadBuilding(){
     }
     $('versions').append(line);
   }
-  await Promise.all([loadLabels(),loadCheckpoints(),loadConnectors()]);
+  await loadConnectors();
+  if(activeTab==='labels')await loadLabels();
+  if(activeTab==='checkpoints')await loadCheckpoints();
 }
 
 async function openVersion(id){
@@ -181,10 +197,12 @@ $('import-form').addEventListener('submit',action(async e=>{
   }
 }));
 
-async function loadLabels(){
+async function loadLabels(force=false){
   const floor=$('label-floor').value;
   if(!floor){$('label-list').textContent='Chưa có tầng để sửa nhãn.';return;}
-  const data=await api(`${base()}/features?floor=${encodeURIComponent(floor)}`);
+  if(!force&&loadedLabelFloor===floor&&features.length)return;
+  const data=await getFloorFeatures(floor,force);
+  loadedLabelFloor=floor;
   features=getFeatures(data).filter(f=>/^(unit|poi)$/.test(f.properties?.role||f.role||''));
   renderLabels();
 }
@@ -203,14 +221,17 @@ function renderLabels(){
     const restore=document.createElement('button');restore.type='button';restore.className='text-button';restore.textContent='Khôi phục tên nguồn';
     restore.addEventListener('click',action(async()=>{
       await api(`${base()}/labels/${encodeURIComponent(featureId(f))}?floor=${encodeURIComponent($('label-floor').value)}`,{method:'DELETE'});
-      await loadLabels();notice('Đã khôi phục tên nguồn.');
+      const orig=f.properties?.source_name||f.source_name||featureId(f);
+      if(f.properties)f.properties.name=orig; else f.name=orig;
+      input.value=orig;
+      notice('Đã khôi phục tên nguồn.');
     }));
     row.append(info,input,save,restore);
     row.addEventListener('submit',action(async e=>{
       e.preventDefault();
       await api(`${base()}/labels/${encodeURIComponent(featureId(f))}`,{method:'PATCH',body:JSON.stringify({floor:$('label-floor').value,name:input.value})});
+      if(f.properties)f.properties.name=input.value; else f.name=input.value;
       notice('Đã cập nhật tên hiển thị; hình học không đổi.');
-      await loadLabels();
     }));
     $('label-list').append(row);
   }
@@ -220,14 +241,15 @@ function renderLabels(){
 async function loadCheckpoints(){
   const floor=$('cp-floor').value;
   if(!floor){checkpoints=[];updateDashboardKpis();return;}
-  const [map,result]=await Promise.all([api(`${base()}/features?floor=${encodeURIComponent(floor)}`),api(`${base()}/checkpoints`)]);
-  cpMapData={...map,features:getFeatures(map)};
-  cpMap.setData(cpMapData,floor);
-  fillSelect($('cp-feature'),getFeatures(map),f=>`${featureName(f)} (${featureId(f)})`,featureId);
-  $('cp-feature').prepend(option('','Không gắn mốc'));
-  $('cp-feature').value='';
-  checkpoints=array(result,'checkpoints');
-  updateDashboardKpis();
+  if(loadedCpFloor!==floor){
+    const map=await getFloorFeatures(floor);
+    cpMapData={...map,features:getFeatures(map)};
+    cpMap.setData(cpMapData,floor);
+    fillSelect($('cp-feature'),getFeatures(map),f=>`${featureName(f)} (${featureId(f)})`,featureId);
+    $('cp-feature').prepend(option('','Không gắn mốc'));
+    $('cp-feature').value='';
+    loadedCpFloor=floor;
+  }
   renderCheckpoints();
 }
 
@@ -259,12 +281,18 @@ function renderCheckpoints(){
     const btns=document.createElement('div');btns.className='cp-card-actions';
     for(const [label,fn] of [
       ['Vị trí / Sửa',()=>editCheckpoint(cp)],
-      [cp.active?'Tắt QR':'Bật QR',async()=>{await api(`/api/admin/checkpoints/${cp.id}`,{method:'PATCH',body:JSON.stringify({active:!cp.active})});await loadCheckpoints();}],
+      [cp.active?'Tắt QR':'Bật QR',async()=>{
+        const updated=await api(`/api/admin/checkpoints/${cp.id}`,{method:'PATCH',body:JSON.stringify({active:!cp.active})});
+        checkpoints=checkpoints.map(x=>x.id===cp.id?updated:x);
+        updateDashboardKpis();renderCheckpoints();
+      }],
       ['Xem QR',()=>{if(!cp.active)throw new Error('Hãy bật Active QR cho checkpoint trước khi xem mã QR.');openQrModal(cp);}],
       ['Xóa',async()=>{
         const ok=await confirmDialog({title:'Xóa checkpoint',message:`Xóa checkpoint "${cp.name}"? Mã QR hiện tại sẽ không còn hiệu lực.`,confirmText:'Xóa checkpoint',danger:true});
         if(!ok)return;
-        await api(`/api/admin/checkpoints/${cp.id}`,{method:'DELETE'});clearCheckpoint();await loadCheckpoints();
+        await api(`/api/admin/checkpoints/${cp.id}`,{method:'DELETE'});
+        checkpoints=checkpoints.filter(x=>x.id!==cp.id);
+        clearCheckpoint();updateDashboardKpis();renderCheckpoints();
       }]
     ]){
       const button=document.createElement('button');button.type='button';button.className='small-button';button.textContent=label;
@@ -285,14 +313,15 @@ $('cp-form').addEventListener('submit',action(async e=>{
   });
   if(!ok)return;
   const id=$('cp-id').value;
-  await api(id?`/api/admin/checkpoints/${id}`:`${base()}/checkpoints`,{method:id?'PATCH':'POST',body:JSON.stringify(data)});
+  const saved=await api(id?`/api/admin/checkpoints/${id}`:`${base()}/checkpoints`,{method:id?'PATCH':'POST',body:JSON.stringify(data)});
+  checkpoints=id?checkpoints.map(x=>x.id===saved.id?saved:x):[...checkpoints,saved];
   notice('Đã lưu checkpoint và cập nhật điểm neo.');
-  clearCheckpoint();await loadCheckpoints();
+  clearCheckpoint();updateDashboardKpis();renderCheckpoints();
 }));
 
 $('cp-new').addEventListener('click',clearCheckpoint);
 $('cp-floor').addEventListener('change',action(async()=>{clearCheckpoint();await loadCheckpoints();}));
-$('label-floor').addEventListener('change',action(loadLabels));
+$('label-floor').addEventListener('change',action(()=>loadLabels()));
 $('label-search').addEventListener('input',renderLabels);
 $('admin-building').addEventListener('change',action(async e=>{building=e.target.value;updateOwnerButton();clearCheckpoint();await loadBuilding();}));
 
@@ -357,8 +386,8 @@ $('kpi-open-connectors')?.addEventListener('click',()=>{
 $('sidebar-toggle')?.addEventListener('click',()=>$('dash-shell')?.classList.toggle('sidebar-collapsed'));
 
 async function loadConnectors(){
-  const [data,catalog]=await Promise.all([api(`${base()}/connectors`),api(`${base()}/connectors/catalog`)]);
-  const list=data.connectors||[];
+  const catalog=await api(`${base()}/connectors/catalog`);
+  const list=catalog.existing||[];
   lastConnectorCount=list.length;
   updateDashboardKpis();
   $('connector-mapping').value=JSON.stringify(list,null,2);
@@ -529,10 +558,11 @@ $('cp-import-form').addEventListener('submit',action(async e=>{
   const parsed=JSON.parse(raw);
   const activate=$('cp-import-activate').checked;
   const res=await api(`${base()}/checkpoints/import`,{method:'POST',body:JSON.stringify({data:parsed,activate_all:activate}),loadingText:'Đang kiểm tra và nhập Checkpoint…'});
+  if(Array.isArray(res.created)&&res.created.length)checkpoints=[...checkpoints,...res.created];
   $('cp-import-report').hidden=false;
   report($('cp-import-report'),{total_created:res.total_created,total_skipped:res.total_skipped,skipped:res.skipped});
   notice(`Import hoàn tất: tạo ${res.total_created} checkpoint, bỏ qua ${res.total_skipped}.`);
-  await loadCheckpoints();
+  updateDashboardKpis();renderCheckpoints();
 }));
 
 await action(async()=>{

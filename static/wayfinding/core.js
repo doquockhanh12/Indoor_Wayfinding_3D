@@ -1,11 +1,16 @@
 export const $ = (id) => (typeof document !== 'undefined' ? document.getElementById(id) : null);
 let csrf='';
 let activeLoads=0,lottieAnim=null,loadTimer=null;
+const LOADING_ANIMATION={v:'5.7.4',fr:60,ip:0,op:60,w:120,h:120,nm:'IndoorWayfindingLoader60fps',ddd:0,assets:[],layers:[
+  {ddd:0,ind:1,ty:4,nm:'OuterRing',sr:1,ks:{o:{a:0,k:100},r:{a:1,k:[{t:0,s:[0],e:[360],i:{x:[0.5],y:[0.5]},o:{x:[0.5],y:[0.5]}},{t:60,s:[360]}]},p:{a:0,k:[60,60,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}},ao:0,shapes:[{ty:'gr',it:[{d:1,ty:'el',s:{a:0,k:[86,86]},p:{a:0,k:[0,0]},nm:'E'},{ty:'st',c:{a:0,k:[0.235,0.553,0.737,1]},o:{a:0,k:100},w:{a:0,k:7},lc:2,lj:2,nm:'S'},{ty:'tm',s:{a:0,k:0},e:{a:1,k:[{t:0,s:[45],e:[78],i:{x:[0.42],y:[0]},o:{x:[0.58],y:[1]}},{t:30,s:[78],e:[45],i:{x:[0.42],y:[0]},o:{x:[0.58],y:[1]}},{t:60,s:[45]}]},o:{a:0,k:0},m:1,nm:'T'},{ty:'tr',p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},s:{a:0,k:[100,100]},r:{a:0,k:0},o:{a:0,k:100}}],nm:'R1'}],ip:0,op:60,st:0},
+  {ddd:0,ind:2,ty:4,nm:'MiddleRing',sr:1,ks:{o:{a:0,k:100},r:{a:1,k:[{t:0,s:[360],e:[0],i:{x:[0.5],y:[0.5]},o:{x:[0.5],y:[0.5]}},{t:60,s:[0]}]},p:{a:0,k:[60,60,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}},ao:0,shapes:[{ty:'gr',it:[{d:1,ty:'el',s:{a:0,k:[60,60]},p:{a:0,k:[0,0]},nm:'E'},{ty:'st',c:{a:0,k:[0,0.753,0.937,1]},o:{a:0,k:100},w:{a:0,k:6},lc:2,lj:2,nm:'S'},{ty:'tm',s:{a:0,k:0},e:{a:0,k:65},o:{a:0,k:0},m:1,nm:'T'},{ty:'tr',p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},s:{a:0,k:[100,100]},r:{a:0,k:0},o:{a:0,k:100}}],nm:'R2'}],ip:0,op:60,st:0},
+  {ddd:0,ind:3,ty:4,nm:'InnerRing',sr:1,ks:{o:{a:0,k:100},r:{a:1,k:[{t:0,s:[0],e:[720],i:{x:[0.5],y:[0.5]},o:{x:[0.5],y:[0.5]}},{t:60,s:[720]}]},p:{a:0,k:[60,60,0]},a:{a:0,k:[0,0,0]},s:{a:0,k:[100,100,100]}},ao:0,shapes:[{ty:'gr',it:[{d:1,ty:'el',s:{a:0,k:[34,34]},p:{a:0,k:[0,0]},nm:'E'},{ty:'st',c:{a:0,k:[0,0.651,0.353,1]},o:{a:0,k:100},w:{a:0,k:5},lc:2,lj:2,nm:'S'},{ty:'tm',s:{a:0,k:0},e:{a:0,k:58},o:{a:0,k:0},m:1,nm:'T'},{ty:'tr',p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},s:{a:0,k:[100,100]},r:{a:0,k:0},o:{a:0,k:100}}],nm:'R3'}],ip:0,op:60,st:0}
+]};
 function ensureLottie(){
   if(lottieAnim||typeof document==='undefined'||typeof window==='undefined'||!window.lottie)return;
   const container=$('loading-lottie');
   if(!container)return;
-  lottieAnim=window.lottie.loadAnimation({container,renderer:'svg',loop:true,autoplay:false,path:'/static/wayfinding/vendor/loading.json'});
+  lottieAnim=window.lottie.loadAnimation({container,renderer:'svg',loop:true,autoplay:true,animationData:LOADING_ANIMATION});
 }
 export function showLoading(text='Đang xử lý…',delayMs=0){
   if(typeof document==='undefined')return;
@@ -56,7 +61,7 @@ export function choiceDialog({title='Lựa chọn',message='',options=[],default
 export async function api(url, options={}) {
   const method=options.method||'GET';
   const show=options.loading!==false;
-  if(show)showLoading(options.loadingText||(method==='GET'?'Đang tải dữ liệu…':'Đang xử lý yêu cầu…'),method==='GET'?120:0);
+  if(show)showLoading(options.loadingText||(method==='GET'?'Đang tải dữ liệu…':'Đang xử lý yêu cầu…'),method==='GET'?260:150);
   try{
     const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...options.headers};
     if(!['GET','HEAD'].includes(method))headers['X-CSRFToken']=csrf;
