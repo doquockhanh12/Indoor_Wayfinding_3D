@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block title %}{% block err_code %}Lỗi{% endblock %} · Indoor Wayfinding 3D{% endblock %}{% block body_class %}error-body{% endblock %}{% block content %}
+<header class="dash-header">
+  <div class="dash-logo-bar">
+    <a class="dash-brand" href="/">Indoor Wayfinding 3D</a>
+  </div>
+  <div class="dash-header-right">
+    <a class="dash-header-btn" href="/">Trang chủ bản đồ</a>
+    <a class="dash-header-btn" href="/login/">Đăng nhập</a>
+  </div>
+</header>
+<main class="err-stage">
+  <section class="err-card err-tone-{% block err_tone %}primary{% endblock %}">
+    <div class="err-top-strip"></div>
+    <div class="err-visual">
+      {% block err_svg %}{% endblock %}
+      <div class="err-code-pill">{% block err_badge %}ERROR{% endblock %}</div>
+    </div>
+    <h1 class="err-title">{% block err_heading %}Đã xảy ra sự cố{% endblock %}</h1>
+    <p class="err-desc">{% block err_desc %}Hệ thống không thể hoàn thành yêu cầu của bạn lúc này.{% endblock %}</p>
+    <div class="err-hint">{% block err_hint %}Vui lòng kiểm tra lại đường dẫn hoặc quay về bản đồ dẫn đường chính.{% endblock %}</div>
+    <div class="err-actions">
+      <a href="/" class="primary">Về bản đồ chính</a>
+      <button type="button" class="small-button" onclick="history.length>1?history.back():location.href='/'">Quay lại trang trước</button>
+    </div>
+  </section>
+</main>
+{% endblock %}

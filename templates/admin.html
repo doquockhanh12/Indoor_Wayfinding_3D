@@ -1,15 +1,280 @@
-{% extends 'base.html' %}{% load static %}{% block title %}Quản trị bản đồ · Đi trong nhà{% endblock %}{% block content %}
-<header class="topbar"><a class="brand" href="/">Đi trong nhà<span>Quản trị</span></a><span class="header-note">Bản đồ, tên địa điểm và checkpoint</span><button id="change-password" class="header-button">Đổi mật khẩu</button><button id="logout" class="header-button">Đăng xuất</button></header>
-<main class="admin-page"><div class="admin-title"><div><h1>Không gian của tòa nhà</h1><p>Chỉ thay đổi hình học bằng bản đồ mới được kiểm tra và phát hành.</p></div><div class="building-picker"><label for="admin-building">Tòa nhà</label><select id="admin-building"></select><button type="button" id="manage-building-admins" class="small-button" hidden>Quản lý Admin</button><button type="button" id="new-building" class="small-button">Tạo tòa nhà</button></div></div><nav class="tabs" aria-label="Nghiệp vụ"><button data-tab="maps" class="selected" aria-selected="true">Bản đồ tầng</button><button data-tab="labels" aria-selected="false">Tên gian hàng / POI</button><button data-tab="checkpoints" aria-selected="false">Checkpoint & QR</button></nav>
-<section id="panel-maps" class="tab-panel"><div class="admin-columns"><div><h2>Nhập bản đồ tầng</h2><p>Mỗi tệp là một tầng. Tên phải đúng <code>floor_map_F1.gpkg</code> hoặc <code>floor_map_F1.geojson</code>. Không nhận ZIP.</p><form id="import-form"><label for="map-files">Chọn một hoặc nhiều tệp GIS</label><input id="map-files" type="file" accept=".gpkg,.geojson" multiple required><details class="accordion-btn"><summary>Mapping lớp / trường (khi nguồn chưa chuẩn)</summary><div class="accordion-body"><label for="mapping">Mapping JSON</label><textarea id="mapping" rows="4" placeholder='{"layers": {"shops": "unit"}}'></textarea></div></details><button type="submit" class="primary">Tải lên & kiểm tra</button></form><div id="upload-status" class="status-box" role="status" hidden></div><div id="import-report"></div></div><div><h2>Các tầng và phiên bản</h2><p id="floor-summary" class="status-box">Đang tải…</p><div class="batch-bar"><button type="button" id="select-all-drafts" class="small-button">Chọn tất cả Draft hợp lệ</button><button type="button" id="publish-selected" class="primary" disabled>Publish các bản đã chọn</button></div><div id="versions" class="version-list"></div></div></div><details class="connector-config accordion-btn"><summary>Kết nối thang giữa các tầng (Visual Builder)</summary><div class="accordion-body"><p>Hệ thống tự quét các tầng đã publish và các thang khả dụng. Bật/ngắt thang, chọn chiều đi và thiết lập <code>Cost</code> trực tiếp bằng nút bấm.</p><div class="conn-section"><h3>1. Trục thang máy (nối thẳng mọi tầng dừng)</h3><p class="hint">Công thức: <code>Cost = Base Cost + (số tầng đi qua × Per-Floor Cost)</code>. Ví dụ: Base = <code>2</code>, Per-Floor = <code>0.5</code> ⇒ đi thẳng tầng 1→3 chỉ tốn <code>3</code> cost (rẻ hơn đi 2 lần thang cuốn <code>2+2=4</code>).</p><div id="elevator-builder" class="conn-grid"></div></div><div class="conn-section"><h3>2. Thang cuốn &amp; thang bộ theo từng cặp tầng</h3><div id="pair-builder" class="conn-pairs"></div></div><div class="button-row conn-actions"><button type="button" id="save-visual-connectors" class="primary">Áp dụng &amp; Lưu kết nối</button></div><details class="accordion-btn sub-accordion"><summary>Xem / chỉnh sửa JSON nâng cao</summary><div class="accordion-body"><form id="connector-form"><label for="connector-mapping">Bảng kết nối JSON</label><textarea id="connector-mapping" rows="10" spellcheck="false"></textarea><div class="button-row"><button type="button" id="suggest-connectors" class="small-button">Gợi ý kết nối tự động</button><button class="primary">Kiểm tra &amp; lưu JSON</button></div></form></div></details><p class="hint">Các điểm chưa khảo sát vẫn được ghi UNVERIFIED. Thay bảng kết nối yêu cầu tính lại tuyến liên tầng.</p></div></details><section id="preview-section" hidden><div class="section-line"><h2>Xem trước & đối chiếu</h2><div><button id="preview-before" class="small-button">Bản đang phát hành</button><button id="preview-after" class="small-button selected">Bản xem trước</button><button id="publish-version" class="primary">Publish tầng này</button><button id="rollback-version" class="small-button">Rollback về bản này</button></div></div><pre id="version-report" class="report"></pre><div id="preview-map" class="admin-map" tabindex="0" aria-label="Xem trước bản đồ"></div></section></section>
-<section id="panel-labels" class="tab-panel" hidden><div class="filter-row"><label for="label-floor">Tầng</label><select id="label-floor"></select><label for="label-search">Tìm gian hàng / POI</label><input id="label-search" type="search" placeholder="Tên hoặc mã"></div><p>Sửa nhãn hiển thị; hình học, mã nguồn và điểm tiếp cận được giữ nguyên.</p><div id="label-list" class="label-list"></div></section>
-<section id="panel-checkpoints" class="tab-panel" hidden><div class="admin-columns checkpoint-columns"><div><h2>Chọn vị trí checkpoint</h2><label for="cp-floor">Tầng</label><select id="cp-floor"></select><p>Nhấn trên vùng hành lang để đặt hoặc di chuyển điểm. Máy chủ kiểm tra vùng đi được trước khi lưu.</p><div id="checkpoint-map" class="admin-map" tabindex="0" aria-label="Bản đồ chọn vị trí checkpoint"></div><details class="cp-import-box accordion-btn"><summary>Import nhanh Checkpoint từ JSON (hàng loạt)</summary><div class="accordion-body"><div class="schema-doc"><p><strong>Quy định cấu trúc JSON:</strong> Object cấp 1 lấy <code>mã tầng đã publish</code> làm key (ví dụ <code>"F1"</code>, <code>"F2"</code>), giá trị là mảng các đối tượng checkpoint:</p><ul><li><code>name</code> <em>(bắt buộc)</em>: chuỗi 1–200 ký tự, không trùng tên trên cùng tầng.</li><li><code>point</code> <em>(bắt buộc)</em>: mảng <code>[x, y]</code> (hoặc cặp <code>"x"</code>, <code>"y"</code>) nằm trên vùng hành lang đi được.</li><li><code>feature_id</code> <em>(tùy chọn)</em>: mã feature gắn kèm trên tầng đó.</li><li><code>active</code> <em>(tùy chọn)</em>: <code>true</code> / <code>false</code> để bật hoặc tắt QR.</li></ul><pre class="report">{
+{% extends 'base.html' %}{% load static %}{% block title %}Quản trị bản đồ · Indoor Wayfinding 3D{% endblock %}{% block body_class %}dash-body{% endblock %}{% block content %}
+<header class="dash-header">
+  <div class="dash-logo-bar">
+    <a class="dash-brand" href="/admin-console/">Indoor Wayfinding 3D</a>
+    <button type="button" id="sidebar-toggle" class="dash-burger" aria-label="Thu gọn hoặc mở thanh bên">≡</button>
+  </div>
+  <div class="dash-header-right">
+    <span class="dash-header-note">Bản đồ, tên địa điểm &amp; Checkpoint QR</span>
+    <a class="dash-header-btn" href="/">Bản đồ khách</a>
+    <button type="button" id="change-password" class="dash-header-btn">Đổi mật khẩu</button>
+    <button type="button" id="logout" class="dash-header-btn">Đăng xuất</button>
+  </div>
+</header>
+
+<div class="dash-shell" id="dash-shell">
+  <aside class="dash-sidebar" aria-label="Thanh điều hướng quản trị">
+    <div class="dash-user-panel">
+      <div class="dash-avatar" aria-hidden="true">AD</div>
+      <div>
+        <div class="dash-user-name">Hello, <span id="nav-username">Admin</span></div>
+        <div class="dash-user-status"><span class="status-dot"></span> Online</div>
+      </div>
+    </div>
+
+    <div class="dash-sidebar-building">
+      <label for="admin-building">Tòa nhà đang quản lý</label>
+      <select id="admin-building"></select>
+      <div class="dash-sidebar-actions">
+        <button type="button" id="new-building" class="small-button">+ Tạo tòa nhà</button>
+        <button type="button" id="manage-building-admins" class="small-button" hidden>Quản lý Admin</button>
+      </div>
+    </div>
+
+    <div class="dash-menu-label">ĐIỀU HƯỚNG CHÍNH</div>
+    <nav class="dash-nav" aria-label="Nghiệp vụ">
+      <button type="button" data-tab="maps" class="selected" aria-selected="true">Bản đồ tầng &amp; Kết nối</button>
+      <button type="button" data-tab="labels" aria-selected="false">Tên gian hàng / POI</button>
+      <button type="button" data-tab="checkpoints" aria-selected="false">Checkpoint &amp; QR</button>
+    </nav>
+  </aside>
+
+  <main class="dash-content">
+    <div class="content-header">
+      <div>
+        <h1>Quản trị tòa nhà <small>Bảng điều khiển</small></h1>
+      </div>
+      <div class="breadcrumb">Dashboard &rsaquo; <span id="breadcrumb-tab">Bản đồ tầng &amp; Kết nối</span></div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Tổng quan tòa nhà">
+      <div class="kpi-tile kpi-aqua">
+        <div class="kpi-inner">
+          <div class="kpi-value" id="kpi-floors">0</div>
+          <div class="kpi-label">Tầng có dữ liệu</div>
+        </div>
+        <button type="button" class="kpi-footer" data-jump-tab="maps">Xem bản đồ tầng &rarr;</button>
+      </div>
+      <div class="kpi-tile kpi-green">
+        <div class="kpi-inner">
+          <div class="kpi-value" id="kpi-published">0</div>
+          <div class="kpi-label">Tầng đã Publish</div>
+        </div>
+        <button type="button" class="kpi-footer" data-jump-tab="maps">Quản lý phiên bản &rarr;</button>
+      </div>
+      <div class="kpi-tile kpi-yellow">
+        <div class="kpi-inner">
+          <div class="kpi-value" id="kpi-checkpoints">0</div>
+          <div class="kpi-label">Checkpoint đang bật QR</div>
+        </div>
+        <button type="button" class="kpi-footer" data-jump-tab="checkpoints">Quản lý Checkpoint &rarr;</button>
+      </div>
+      <div class="kpi-tile kpi-red">
+        <div class="kpi-inner">
+          <div class="kpi-value" id="kpi-connectors">0</div>
+          <div class="kpi-label">Kết nối liên tầng</div>
+        </div>
+        <button type="button" class="kpi-footer" id="kpi-open-connectors">Cấu hình kết nối &rarr;</button>
+      </div>
+    </section>
+
+    <section id="panel-maps" class="tab-panel">
+      <div class="dash-columns">
+        <div class="dash-col">
+          <div class="dash-box box-primary">
+            <div class="dash-box-head"><h2>Nhập bản đồ tầng</h2></div>
+            <div class="dash-box-body">
+              <p>Mỗi tệp là một tầng. Tên phải đúng <code>floor_map_F1.gpkg</code> hoặc <code>floor_map_F1.geojson</code>. Không nhận ZIP.</p>
+              <form id="import-form">
+                <label for="map-files">Chọn một hoặc nhiều tệp GIS</label>
+                <input id="map-files" type="file" accept=".gpkg,.geojson" multiple required>
+                <details class="accordion-btn">
+                  <summary>Mapping lớp / trường (khi nguồn chưa chuẩn)</summary>
+                  <div class="accordion-body">
+                    <label for="mapping">Mapping JSON</label>
+                    <textarea id="mapping" rows="4" placeholder='{"layers": {"shops": "unit"}}'></textarea>
+                  </div>
+                </details>
+                <button type="submit" class="primary">Tải lên &amp; kiểm tra</button>
+              </form>
+              <div id="upload-status" class="status-box" role="status" hidden></div>
+              <div id="import-report"></div>
+            </div>
+          </div>
+
+          <div class="dash-box box-danger" id="connector-box">
+            <div class="dash-box-head"><h2>Kết nối thang giữa các tầng</h2></div>
+            <div class="dash-box-body">
+              <details class="connector-config accordion-btn" id="connector-details">
+                <summary>Mở Visual Connector Builder</summary>
+                <div class="accordion-body">
+                  <p>Hệ thống tự quét các tầng đã publish và các thang khả dụng. Bật/ngắt thang, chọn chiều đi và thiết lập <code>Cost</code> trực tiếp bằng nút bấm.</p>
+                  <div class="conn-section">
+                    <h3>1. Trục thang máy (nối thẳng mọi tầng dừng)</h3>
+                    <p class="hint">Công thức: <code>Cost = Base Cost + (số tầng đi qua × Per-Floor Cost)</code>. Ví dụ: Base = <code>2</code>, Per-Floor = <code>0.5</code> ⇒ đi thẳng tầng 1→3 chỉ tốn <code>3</code> cost (rẻ hơn đi 2 lần thang cuốn <code>2+2=4</code>).</p>
+                    <div id="elevator-builder" class="conn-grid"></div>
+                  </div>
+                  <div class="conn-section">
+                    <h3>2. Thang cuốn &amp; thang bộ theo từng cặp tầng</h3>
+                    <div id="pair-builder" class="conn-pairs"></div>
+                  </div>
+                  <div class="button-row conn-actions">
+                    <button type="button" id="save-visual-connectors" class="primary">Áp dụng &amp; Lưu kết nối</button>
+                  </div>
+                  <details class="accordion-btn sub-accordion">
+                    <summary>Xem / chỉnh sửa JSON nâng cao</summary>
+                    <div class="accordion-body">
+                      <form id="connector-form">
+                        <label for="connector-mapping">Bảng kết nối JSON</label>
+                        <textarea id="connector-mapping" rows="10" spellcheck="false"></textarea>
+                        <div class="button-row">
+                          <button type="button" id="suggest-connectors" class="small-button">Gợi ý kết nối tự động</button>
+                          <button class="primary">Kiểm tra &amp; lưu JSON</button>
+                        </div>
+                      </form>
+                    </div>
+                  </details>
+                  <p class="hint">Các điểm chưa khảo sát vẫn được ghi UNVERIFIED. Thay bảng kết nối yêu cầu tính lại tuyến liên tầng.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-col">
+          <div class="dash-box box-success">
+            <div class="dash-box-head"><h2>Các tầng và phiên bản</h2></div>
+            <div class="dash-box-body">
+              <p id="floor-summary" class="status-box">Đang tải…</p>
+              <div class="batch-bar">
+                <button type="button" id="select-all-drafts" class="small-button">Chọn tất cả Draft hợp lệ</button>
+                <button type="button" id="publish-selected" class="primary" disabled>Publish các bản đã chọn</button>
+              </div>
+              <div id="versions" class="version-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="preview-section" class="dash-box box-info" hidden>
+        <div class="dash-box-head section-line">
+          <h2>Xem trước &amp; đối chiếu</h2>
+          <div class="button-row">
+            <button type="button" id="preview-before" class="small-button">Bản đang phát hành</button>
+            <button type="button" id="preview-after" class="small-button selected">Bản xem trước</button>
+            <button type="button" id="publish-version" class="primary">Publish tầng này</button>
+            <button type="button" id="rollback-version" class="small-button">Rollback về bản này</button>
+          </div>
+        </div>
+        <div class="dash-box-body">
+          <pre id="version-report" class="report"></pre>
+          <div id="preview-map" class="admin-map" tabindex="0" aria-label="Xem trước bản đồ"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="panel-labels" class="tab-panel" hidden>
+      <div class="dash-box box-primary">
+        <div class="dash-box-head"><h2>Tên gian hàng / POI</h2></div>
+        <div class="dash-box-body">
+          <div class="filter-row">
+            <label for="label-floor">Tầng</label><select id="label-floor"></select>
+            <label for="label-search">Tìm gian hàng / POI</label><input id="label-search" type="search" placeholder="Tên hoặc mã">
+          </div>
+          <p>Sửa nhãn hiển thị; hình học, mã nguồn và điểm tiếp cận được giữ nguyên.</p>
+          <div id="label-list" class="label-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-checkpoints" class="tab-panel" hidden>
+      <div class="dash-columns checkpoint-columns">
+        <div class="dash-col">
+          <div class="dash-box box-info">
+            <div class="dash-box-head"><h2>Chọn vị trí checkpoint trên bản đồ</h2></div>
+            <div class="dash-box-body">
+              <label for="cp-floor">Tầng</label><select id="cp-floor"></select>
+              <p>Nhấn trên vùng hành lang để đặt hoặc di chuyển điểm. Máy chủ kiểm tra vùng đi được trước khi lưu.</p>
+              <div id="checkpoint-map" class="admin-map" tabindex="0" aria-label="Bản đồ chọn vị trí checkpoint"></div>
+              <details class="cp-import-box accordion-btn">
+                <summary>Import nhanh Checkpoint từ JSON (hàng loạt)</summary>
+                <div class="accordion-body">
+                  <div class="schema-doc">
+                    <p><strong>Quy định cấu trúc JSON:</strong> Object cấp 1 lấy <code>mã tầng đã publish</code> làm key (ví dụ <code>"F1"</code>, <code>"F2"</code>), giá trị là mảng các đối tượng checkpoint:</p>
+                    <ul>
+                      <li><code>name</code> <em>(bắt buộc)</em>: chuỗi 1–200 ký tự, không trùng tên trên cùng tầng.</li>
+                      <li><code>point</code> <em>(bắt buộc)</em>: mảng <code>[x, y]</code> (hoặc cặp <code>"x"</code>, <code>"y"</code>) nằm trên vùng hành lang đi được.</li>
+                      <li><code>feature_id</code> <em>(tùy chọn)</em>: mã feature gắn kèm trên tầng đó.</li>
+                      <li><code>active</code> <em>(tùy chọn)</em>: <code>true</code> / <code>false</code> để bật hoặc tắt QR.</li>
+                    </ul>
+                    <pre class="report">{
   "F1": [
     { "name": "Cửa trước Đông", "point": [90.88, 6.2], "feature_id": "DOOR_SE", "active": true }
   ]
-}</pre></div><form id="cp-import-form"><label for="cp-import-file">Chọn tệp .json (tùy chọn)</label><input id="cp-import-file" type="file" accept=".json"><label for="cp-import-json">Hoặc dán nội dung JSON</label><textarea id="cp-import-json" rows="7" spellcheck="false" placeholder='{"F1": [{"name": "Cửa chính", "point": [90.88, 6.2], "active": true}]}'></textarea><label class="check-row"><input id="cp-import-activate" type="checkbox">Bật QR mặc định cho các mục không khai báo <code>active</code></label><button type="submit" class="primary">Kiểm tra &amp; Import Checkpoint</button></form><pre id="cp-import-report" class="report" hidden></pre></div></details></div><div><form id="cp-form"><h2 id="cp-form-title">Thêm checkpoint</h2><input id="cp-id" type="hidden"><label for="cp-name">Tên checkpoint</label><input id="cp-name" required maxlength="200"><div class="coordinate-row"><div><label for="cp-x">Tọa độ X</label><input id="cp-x" type="number" step="any" required></div><div><label for="cp-y">Tọa độ Y</label><input id="cp-y" type="number" step="any" required></div></div><label for="cp-feature">Gắn với gian hàng / mốc (tùy chọn)</label><select id="cp-feature"></select><label class="check-row"><input id="cp-active" type="checkbox">Admin duyệt và kích hoạt QR</label><p class="hint">Vị trí demo chưa khảo sát thực địa (UNVERIFIED). Kích hoạt là quyết định của Admin.</p><div class="button-row"><button type="submit" class="primary">Xem lại & lưu checkpoint</button><button type="button" id="cp-new" class="small-button">Thêm mới</button></div></form><div class="cp-header"><h2>Danh sách checkpoint</h2><span id="cp-stats" class="cp-stats"></span></div><div class="cp-toolbar"><input id="cp-search" type="search" placeholder="Tìm theo tên hoặc mã..."><select id="cp-filter" aria-label="Lọc trạng thái"><option value="all">Tất cả trạng thái</option><option value="active">Đang bật QR (Active)</option><option value="inactive">Đang tắt (Inactive)</option></select></div><div id="cp-list"></div></div></div></section></main>
+}</pre>
+                  </div>
+                  <form id="cp-import-form">
+                    <label for="cp-import-file">Chọn tệp .json (tùy chọn)</label>
+                    <input id="cp-import-file" type="file" accept=".json">
+                    <label for="cp-import-json">Hoặc dán nội dung JSON</label>
+                    <textarea id="cp-import-json" rows="7" spellcheck="false" placeholder='{"F1": [{"name": "Cửa chính", "point": [90.88, 6.2], "active": true}]}'></textarea>
+                    <label class="check-row"><input id="cp-import-activate" type="checkbox">Bật QR mặc định cho các mục không khai báo <code>active</code></label>
+                    <button type="submit" class="primary">Kiểm tra &amp; Import Checkpoint</button>
+                  </form>
+                  <pre id="cp-import-report" class="report" hidden></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-col">
+          <div class="dash-box box-warning">
+            <div class="dash-box-head"><h2 id="cp-form-title">Thêm checkpoint</h2></div>
+            <div class="dash-box-body">
+              <form id="cp-form">
+                <input id="cp-id" type="hidden">
+                <label for="cp-name">Tên checkpoint</label><input id="cp-name" required maxlength="200">
+                <div class="coordinate-row">
+                  <div><label for="cp-x">Tọa độ X</label><input id="cp-x" type="number" step="any" required></div>
+                  <div><label for="cp-y">Tọa độ Y</label><input id="cp-y" type="number" step="any" required></div>
+                </div>
+                <label for="cp-feature">Gắn với gian hàng / mốc (tùy chọn)</label><select id="cp-feature"></select>
+                <label class="check-row"><input id="cp-active" type="checkbox">Admin duyệt và kích hoạt QR</label>
+                <p class="hint">Vị trí demo chưa khảo sát thực địa (UNVERIFIED). Kích hoạt là quyết định của Admin.</p>
+                <div class="button-row">
+                  <button type="submit" class="primary">Xem lại &amp; lưu checkpoint</button>
+                  <button type="button" id="cp-new" class="small-button">Thêm mới</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="dash-box box-success">
+            <div class="dash-box-head cp-header">
+              <h2>Danh sách checkpoint</h2>
+              <span id="cp-stats" class="cp-stats"></span>
+            </div>
+            <div class="dash-box-body">
+              <div class="cp-toolbar">
+                <input id="cp-search" type="search" placeholder="Tìm theo tên hoặc mã...">
+                <select id="cp-filter" aria-label="Lọc trạng thái">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="active">Đang bật QR (Active)</option>
+                  <option value="inactive">Đang tắt (Inactive)</option>
+                </select>
+              </div>
+              <div id="cp-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
 <dialog id="qr-dialog"><div class="qr-dialog-head"><h2 id="qr-title">QR checkpoint</h2><button type="button" id="close-qr" class="small-button">Đóng</button></div><p id="qr-meta" class="hint"></p><img id="qr-image" alt="QR checkpoint"><div class="button-row"><a id="qr-download" download="checkpoint.svg" class="primary">Tải QR SVG</a><button type="button" id="qr-copy" class="small-button">Copy link điểm xuất phát</button></div><p class="hint">QR tự động vô hiệu nếu checkpoint bị tắt hoặc xóa.</p></dialog>
 <dialog id="building-dialog"><form id="building-form"><div class="qr-dialog-head"><h2>Tạo tòa nhà mới</h2><button type="button" id="close-building" class="small-button">Đóng</button></div><p class="hint">Tài khoản của bạn sẽ là Admin đầu tiên (chủ sở hữu) của tòa nhà này và có quyền thêm các Admin khác.</p><label for="building-name-input">Tên tòa nhà</label><input id="building-name-input" placeholder="Ví dụ: Vạn Hạnh Mall" required maxlength="200"><div class="button-row" style="margin-top:16px;"><button type="submit" class="primary">Tạo tòa nhà</button></div></form></dialog>
 <dialog id="building-admins-dialog"><div class="qr-dialog-head"><h2 id="building-admins-title">Quản lý Admin tòa nhà</h2><button type="button" id="close-building-admins" class="small-button">Đóng</button></div><p class="hint">Chỉ Admin tạo tòa nhà mới có quyền thêm hoặc gỡ Admin khác cùng quản lý tòa nhà này.</p><form id="add-building-admin-form" class="inline-form"><input id="add-admin-ident" placeholder="Nhập username hoặc email Admin..." required><button type="submit" class="primary">Thêm Admin</button></form><div id="building-admins-list" class="member-list"></div></dialog>
-<dialog id="password-dialog"><form id="password-form"><h2>Đổi mật khẩu của bạn</h2><label for="old-password">Mật khẩu hiện tại</label><input id="old-password" type="password" autocomplete="current-password" required><label for="new-password">Mật khẩu mới</label><input id="new-password" type="password" autocomplete="new-password" minlength="10" required><div class="button-row"><button class="primary">Lưu mật khẩu</button><button type="button" id="close-password" class="small-button">Đóng</button></div></form></dialog>
-{% endblock %}{% block scripts %}<script type="module" src="{% static 'wayfinding/admin.js' %}?v=20261118c"></script>{% endblock %}
+<dialog id="password-dialog"><form id="password-form"><div class="qr-dialog-head"><h2>Đổi mật khẩu của bạn</h2><button type="button" id="close-password" class="small-button">Đóng</button></div><label for="old-password">Mật khẩu hiện tại</label><input id="old-password" type="password" autocomplete="current-password" required><label for="new-password">Mật khẩu mới</label><input id="new-password" type="password" autocomplete="new-password" minlength="10" required><div class="button-row" style="margin-top:16px;"><button class="primary">Lưu mật khẩu</button></div></form></dialog>
+{% endblock %}{% block scripts %}<script type="module" src="{% static 'wayfinding/admin.js' %}?v=20261118d"></script>{% endblock %}

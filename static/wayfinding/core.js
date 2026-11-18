@@ -1,6 +1,73 @@
-export const $ = (id) => document.getElementById(id);
+export const $ = (id) => (typeof document !== 'undefined' ? document.getElementById(id) : null);
 let csrf='';
-export async function api(url, options={}) { const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...options.headers}; if(!['GET','HEAD'].includes(options.method||'GET'))headers['X-CSRFToken']=csrf; const response=await fetch(url,{credentials:'same-origin',...options,headers}); const data=await response.json().catch(()=>({error:'Máy chủ trả về dữ liệu không hợp lệ.'})); if(!response.ok)throw new Error(data.error||data.detail||`Yêu cầu thất bại (${response.status})`); return data; }
+let activeLoads=0,lottieAnim=null,loadTimer=null;
+function ensureLottie(){
+  if(lottieAnim||typeof document==='undefined'||typeof window==='undefined'||!window.lottie)return;
+  const container=$('loading-lottie');
+  if(!container)return;
+  lottieAnim=window.lottie.loadAnimation({container,renderer:'svg',loop:true,autoplay:false,path:'/static/wayfinding/vendor/loading.json'});
+}
+export function showLoading(text='Đang xử lý…',delayMs=0){
+  if(typeof document==='undefined')return;
+  const overlay=$('loading-overlay'),label=$('loading-text');
+  if(!overlay)return;
+  activeLoads++;
+  if(label&&text)label.textContent=text;
+  const open=()=>{ensureLottie();overlay.hidden=false;lottieAnim?.play();};
+  if(delayMs>0){if(!loadTimer)loadTimer=setTimeout(()=>{loadTimer=null;if(activeLoads>0)open();},delayMs);}
+  else{clearTimeout(loadTimer);loadTimer=null;open();}
+}
+export function hideLoading(){
+  if(typeof document==='undefined')return;
+  activeLoads=Math.max(0,activeLoads-1);
+  if(activeLoads>0)return;
+  clearTimeout(loadTimer);loadTimer=null;
+  const overlay=$('loading-overlay');
+  if(overlay)overlay.hidden=true;
+  lottieAnim?.pause();
+}
+export function confirmDialog({title='Xác nhận thao tác',message='',confirmText='Xác nhận',cancelText='Hủy',danger=false}={}){
+  return choiceDialog({title,message,options:[{label:cancelText,value:false,cls:'small-button'},{label:confirmText,value:true,cls:danger?'small-button version-del':'primary'}],defaultValue:false});
+}
+export function choiceDialog({title='Lựa chọn',message='',options=[],defaultValue=null}={}){
+  const dialog=$('popup-dialog');
+  if(!dialog)return Promise.resolve(defaultValue);
+  $('popup-title').textContent=title;
+  $('popup-message').textContent=message;
+  const box=$('popup-actions');
+  box.replaceChildren();
+  return new Promise(resolve=>{
+    let settled=false;
+    const finish=val=>{if(settled)return;settled=true;dialog.removeEventListener('cancel',onCancel);$('popup-close').onclick=null;if(dialog.open)dialog.close();resolve(val);};
+    const onCancel=e=>{e.preventDefault();finish(defaultValue);};
+    dialog.addEventListener('cancel',onCancel);
+    $('popup-close').onclick=()=>finish(defaultValue);
+    for(const opt of options){
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.className=opt.cls||'small-button';
+      btn.textContent=opt.label;
+      btn.addEventListener('click',()=>finish(opt.value));
+      box.append(btn);
+    }
+    dialog.showModal();
+  });
+}
+export async function api(url, options={}) {
+  const method=options.method||'GET';
+  const show=options.loading!==false;
+  if(show)showLoading(options.loadingText||(method==='GET'?'Đang tải dữ liệu…':'Đang xử lý yêu cầu…'),method==='GET'?120:0);
+  try{
+    const headers={...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...options.headers};
+    if(!['GET','HEAD'].includes(method))headers['X-CSRFToken']=csrf;
+    const response=await fetch(url,{credentials:'same-origin',...options,headers});
+    const data=await response.json().catch(()=>({error:'Máy chủ trả về dữ liệu không hợp lệ.'}));
+    if(!response.ok)throw new Error(data.error||data.detail||`Yêu cầu thất bại (${response.status})`);
+    return data;
+  }finally{
+    if(show)hideLoading();
+  }
+}
 export async function session(){const data=await api('/api/auth/session');csrf=data.csrfToken||data.csrf_token||'';return data;}
 export function array(data,key){return Array.isArray(data)?data:data[key]||data.results||[];}
 export function notice(message,error=false){const el=$('notice');el.textContent=message;el.classList.toggle('error',error);el.hidden=false;clearTimeout(el.timer);el.timer=setTimeout(()=>el.hidden=true,7500);}

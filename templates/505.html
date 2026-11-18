@@ -1,0 +1,10 @@
+{% extends 'error_base.html' %}{% block err_code %}505 HTTP Version Not Supported{% endblock %}{% block err_tone %}warning{% endblock %}{% block err_badge %}505 · VERSION NOT SUPPORTED{% endblock %}
+{% block err_svg %}
+<svg class="err-svg" viewBox="0 0 120 120" aria-hidden="true">
+  <circle cx="60" cy="60" r="40" fill="#fff7e6" stroke="#f39c12" stroke-width="4"/>
+  <path d="M42 46l36 28M78 46L42 74" stroke="#da8c10" stroke-width="5" stroke-linecap="round"/>
+</svg>
+{% endblock %}
+{% block err_heading %}Phiên bản giao thức HTTP không được hỗ trợ{% endblock %}
+{% block err_desc %}Máy chủ không hỗ trợ phiên bản giao thức HTTP của trình duyệt hoặc thiết bị gửi lên.{% endblock %}
+{% block err_hint %}Hãy cập nhật trình duyệt lên phiên bản mới hơn hoặc truy cập lại qua kết nối HTTPS chuẩn.{% endblock %}

@@ -175,3 +175,26 @@ class NewFeaturesQATests(TestCase):
         )
         self.assertEqual(del_res.status_code, 200)
         self.assertFalse(User.objects.filter(pk=new_id).exists())
+
+    def test_custom_error_pages_and_api_json_errors(self):
+        from django.test import RequestFactory
+        from config.urls import error_400, error_403, error_404, error_500
+        # 403 HTML page for restricted console when anonymous
+        r403 = self.client.get('/admin-console/')
+        self.assertEqual(r403.status_code, 403)
+        self.assertIn('403', r403.content.decode('utf-8'))
+        # 404 HTML page for unknown web route
+        r404 = self.client.get('/duong-dan-khong-ton-tai/')
+        self.assertEqual(r404.status_code, 404)
+        self.assertIn('404', r404.content.decode('utf-8'))
+        # 404 JSON for unknown /api/ route
+        r_api = self.client.get('/api/khong-ton-tai')
+        self.assertEqual(r_api.status_code, 404)
+        self.assertEqual(r_api.json()['error'], 'Not Found')
+        # Direct handlers for 400 and 500 render clean HTML
+        rf = RequestFactory()
+        self.assertEqual(error_400(rf.get('/bad')).status_code, 400)
+        self.assertEqual(error_403(rf.get('/forbidden')).status_code, 403)
+        self.assertEqual(error_404(rf.get('/missing')).status_code, 404)
+        self.assertEqual(error_500(rf.get('/boom')).status_code, 500)
+

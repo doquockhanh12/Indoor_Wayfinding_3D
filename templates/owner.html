@@ -1,1 +1,101 @@
-{% extends 'base.html' %}{% load static %}{% block title %}Quản lý Admin · Đi trong nhà{% endblock %}{% block content %}<header class="topbar"><a class="brand" href="/owner/">Đi trong nhà<span>Chủ hệ thống</span></a><span class="header-note">Chỉ quản lý vòng đời tài khoản Admin</span><button id="change-password" class="header-button">Đổi mật khẩu</button><button id="logout" class="header-button">Đăng xuất</button></header><main class="owner-page"><h1>Đội ngũ quản trị</h1><p>Tài khoản <strong>superadmin</strong> duy nhất quản lý Admin. Các nghiệp vụ bản đồ được thực hiện bằng tài khoản Admin riêng.</p><section class="owner-create"><h2>Mời Admin mới</h2><form id="invite-form" class="owner-invite"><div><label for="invite-username">Tên đăng nhập</label><input id="invite-username" required autocomplete="off"></div><div><label for="invite-email">Email</label><input id="invite-email" type="email" required></div><button class="primary">Tạo lời mời</button></form><div id="invite-result" class="status-box" hidden><strong>Liên kết đặt mật khẩu dùng một lần</strong><p>Chỉ hiển thị trong phiên này. Chuyển riêng cho người nhận qua kênh an toàn.</p><a id="invite-link"></a></div></section><h2>Tài khoản Admin</h2><div class="table-wrap"><table><thead><tr><th>Tài khoản</th><th>Email</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="admin-accounts"></tbody></table></div><p id="owner-empty" hidden>Chưa có Admin. Mời tài khoản đầu tiên để bắt đầu.</p></main><dialog id="password-dialog"><form id="password-form"><h2>Đổi mật khẩu chủ hệ thống</h2><label for="old-password">Mật khẩu hiện tại</label><input id="old-password" type="password" autocomplete="current-password" required><label for="new-password">Mật khẩu mới</label><input id="new-password" type="password" autocomplete="new-password" minlength="10" required><div class="button-row"><button class="primary">Lưu mật khẩu</button><button type="button" id="close-password" class="small-button">Đóng</button></div></form></dialog>{% endblock %}{% block scripts %}<script type="module" src="{% static 'wayfinding/owner.js' %}?v=20261118c"></script>{% endblock %}
+{% extends 'base.html' %}{% load static %}{% block title %}Quản lý Admin · Indoor Wayfinding 3D{% endblock %}{% block body_class %}dash-body{% endblock %}{% block content %}
+<header class="dash-header">
+  <div class="dash-logo-bar">
+    <a class="dash-brand" href="/owner/">Indoor Wayfinding 3D</a>
+    <button type="button" id="sidebar-toggle" class="dash-burger" aria-label="Thu gọn hoặc mở thanh bên">≡</button>
+  </div>
+  <div class="dash-header-right">
+    <span class="dash-header-note">Quản lý vòng đời tài khoản Admin</span>
+    <button type="button" id="change-password" class="dash-header-btn">Đổi mật khẩu</button>
+    <button type="button" id="logout" class="dash-header-btn">Đăng xuất</button>
+  </div>
+</header>
+
+<div class="dash-shell" id="dash-shell">
+  <aside class="dash-sidebar" aria-label="Thanh điều hướng chủ hệ thống">
+    <div class="dash-user-panel">
+      <div class="dash-avatar" aria-hidden="true">SA</div>
+      <div>
+        <div class="dash-user-name">Hello, <span id="nav-username">superadmin</span></div>
+        <div class="dash-user-status"><span class="status-dot"></span> Online</div>
+      </div>
+    </div>
+    <div class="dash-menu-label">ĐIỀU HƯỚNG CHÍNH</div>
+    <nav class="dash-nav" aria-label="Quản lý hệ thống">
+      <button type="button" class="selected" aria-current="page">Đội ngũ quản trị (Admin)</button>
+    </nav>
+  </aside>
+
+  <main class="dash-content">
+    <div class="content-header">
+      <div>
+        <h1>Đội ngũ quản trị <small>Bảng điều khiển</small></h1>
+      </div>
+      <div class="breadcrumb">Dashboard &rsaquo; Đội ngũ quản trị</div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Thống kê tài khoản">
+      <div class="kpi-tile kpi-aqua">
+        <div class="kpi-inner">
+          <div class="kpi-value" id="kpi-total-admins">0</div>
+          <div class="kpi-label">Tổng tài khoản Admin</div>
+        </div>
+        <div class="kpi-footer kpi-footer-static">Danh sách quản trị viên</div>
+      </div>
+      <div class="kpi-tile kpi-green">
+        <div class="kpi-inner">
+          <div class="kpi-value" id="kpi-active-admins">0</div>
+          <div class="kpi-label">Đang hoạt động</div>
+        </div>
+        <div class="kpi-footer kpi-footer-static">Tài khoản hợp lệ</div>
+      </div>
+      <div class="kpi-tile kpi-yellow">
+        <div class="kpi-inner">
+          <div class="kpi-value" id="kpi-locked-admins">0</div>
+          <div class="kpi-label">Đã khóa / Thu hồi</div>
+        </div>
+        <div class="kpi-footer kpi-footer-static">Phiên đăng nhập bị thu hồi</div>
+      </div>
+      <div class="kpi-tile kpi-red">
+        <div class="kpi-inner">
+          <div class="kpi-value">1</div>
+          <div class="kpi-label">Chủ hệ thống</div>
+        </div>
+        <div class="kpi-footer kpi-footer-static">Quản lý vòng đời tài khoản</div>
+      </div>
+    </section>
+
+    <div class="dash-box box-primary">
+      <div class="dash-box-head"><h2>Mời Admin mới</h2></div>
+      <div class="dash-box-body">
+        <p>Tài khoản <strong>superadmin</strong> duy nhất quản lý Admin. Các nghiệp vụ bản đồ được thực hiện bằng tài khoản Admin riêng.</p>
+        <form id="invite-form" class="owner-invite">
+          <div><label for="invite-username">Tên đăng nhập</label><input id="invite-username" required autocomplete="off"></div>
+          <div><label for="invite-email">Email</label><input id="invite-email" type="email" required></div>
+          <button class="primary">Tạo lời mời</button>
+        </form>
+        <div id="invite-result" class="status-box" hidden>
+          <strong>Liên kết đặt mật khẩu dùng một lần</strong>
+          <p>Chỉ hiển thị trong phiên này. Chuyển riêng cho người nhận qua kênh an toàn.</p>
+          <a id="invite-link"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-box box-info">
+      <div class="dash-box-head"><h2>Tài khoản Admin</h2></div>
+      <div class="dash-box-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tài khoản</th><th>Email</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody id="admin-accounts"></tbody>
+          </table>
+        </div>
+        <p id="owner-empty" hidden>Chưa có Admin. Mời tài khoản đầu tiên để bắt đầu.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog id="password-dialog"><form id="password-form"><div class="qr-dialog-head"><h2>Đổi mật khẩu chủ hệ thống</h2><button type="button" id="close-password" class="small-button">Đóng</button></div><label for="old-password">Mật khẩu hiện tại</label><input id="old-password" type="password" autocomplete="current-password" required><label for="new-password">Mật khẩu mới</label><input id="new-password" type="password" autocomplete="new-password" minlength="10" required><div class="button-row" style="margin-top:16px;"><button class="primary">Lưu mật khẩu</button></div></form></dialog>
+{% endblock %}{% block scripts %}<script type="module" src="{% static 'wayfinding/owner.js' %}?v=20261118d"></script>{% endblock %}

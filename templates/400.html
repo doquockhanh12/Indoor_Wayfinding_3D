@@ -1,0 +1,13 @@
+{% extends 'error_base.html' %}{% block err_code %}400 Bad Request{% endblock %}{% block err_tone %}warning{% endblock %}{% block err_badge %}400 · BAD REQUEST{% endblock %}
+{% block err_svg %}
+<svg class="err-svg" viewBox="0 0 120 120" aria-hidden="true">
+  <rect x="18" y="24" width="84" height="72" rx="10" fill="#fff7e6" stroke="#f39c12" stroke-width="4"/>
+  <path d="M18 44h84" stroke="#f39c12" stroke-width="4"/>
+  <circle cx="32" cy="34" r="3" fill="#f39c12"/><circle cx="43" cy="34" r="3" fill="#f39c12"/><circle cx="54" cy="34" r="3" fill="#f39c12"/>
+  <path d="M60 55v18" stroke="#da8c10" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="60" cy="83" r="4" fill="#da8c10"/>
+</svg>
+{% endblock %}
+{% block err_heading %}Yêu cầu chưa đúng định dạng{% endblock %}
+{% block err_desc %}Dữ liệu hoặc tham số gửi đến máy chủ không hợp lệ nên hệ thống chưa thể xử lý.{% endblock %}
+{% block err_hint %}Hãy kiểm tra lại đường dẫn, tham số tìm kiếm hoặc tải lại trang trước khi thử lại.{% endblock %}
